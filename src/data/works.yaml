@@ -26,16 +26,6 @@ works:
       thumbnail: 'assets/univ_crx.webp'
       date: '2025 – 現在'
 
-    - title: 'iTL 1F Map'
-      description: 'iTL (中央大学国際情報学部 / 市ヶ谷田町キャンパス) の1階の地図を表示しシェアするWebアプリです。機能を最小限に抑えることで、直感的に使えるようにしました。'
-      tags:
-          - 'Web'
-          - '大学'
-      url: 'https://itl-1f-map.vercel.app/'
-      github: 'https://github.com/v76nl/itl-1f-map'
-      thumbnail: 'assets/iTL_1F_Map.webp'
-      date: '2026.03'
-
     - title: 'ポートフォリオサイト'
       description: '個人的な制作物管理用途を兼ねたポートフォリオサイトです。'
       tags:
@@ -44,6 +34,29 @@ works:
       github: 'https://github.com/v76nl/v76nl.github.io'
       thumbnail: 'assets/portfolio.webp'
       date: '2026'
+
+    - title: 'ambigram-maker'
+      description: '180度回転しても同じ単語として読める日本語アンビグラムの制作支援システムです。2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
+      tags:
+          - 'Web'
+          - 'Python'
+          - '大学'
+      github: 'https://github.com/v76nl/ambigram-maker'
+      thumbnail: 'assets/ambigram-maker.webp'
+      detail:
+          text: 'アンビグラムとは、見る角度や方向を変えても文字として読めるタイポグラフィです。画数が多く構造が複雑な漢字での制作は難しく、支援ツールもほとんどありませんでした。そこで大学2年次の個人研究として、Python（FastAPI・OpenCV）とReactを用いた制作支援システムを開発しました。正立と180度回転の文字を重ねて線を滑らかに繋ぎながら微調整でき、ONNXモデルで逆さでも読めるかを評価できる仕組みを取り入れ、2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
+      date: '2026.11'
+
+    - title: 'IntenTrip'
+      description: '行く時間と場所をずらして混雑を避ける旅行プランを作成するWebアプリです。DevFest GDGoC Japan Hackathon 2026にてチーム「いいおゼミ」で開発し、決勝（Demo Day）に進出しました。'
+      tags:
+          - 'Web'
+          - 'チーム開発'
+      github: 'https://github.com/Devfest-Hackathon-2026/df-2026-t080'
+      thumbnail: 'assets/intentrip.webp'
+      detail:
+          text: 'ゼミの2年の同期4名で結成したチーム「いいおゼミ」のリーダーとして、DevFest GDGoC Japan Hackathon 2026 で開発し、関東予選を通過して決勝（Demo Day）に進出しました。リーダーとして企画の方向性や役割分担、スケジュールと品質基準の設計などチームマネジメントを担いました。実装面でも、選定理由の記録や振り返りカードなどのコア機能に加え、初見ユーザー視点での継続的なUI/UX改善、CI整備やセキュリティ・規約確認などを主導しました。'
+      date: '2026.11'
 
     - title: 'Xtrudy'
       description: 'テキストやSVGファイルをもとにキーチェーンの3Dモデルを誰でも簡単に作成できる3Dモデリングアプリです。STECH FES 2026や、学園祭 (2026) にてブース展示しました。'
@@ -65,6 +78,16 @@ works:
       github: 'https://github.com/v76nl/chuo-scholarship'
       thumbnail: 'assets/scholarship.webp'
       date: '2026.05'
+
+    - title: 'iTL 1F Map'
+      description: 'iTL (中央大学国際情報学部 / 市ヶ谷田町キャンパス) の1階の地図を表示しシェアするWebアプリです。機能を最小限に抑えることで、直感的に使えるようにしました。'
+      tags:
+          - 'Web'
+          - '大学'
+      url: 'https://itl-1f-map.vercel.app/'
+      github: 'https://github.com/v76nl/itl-1f-map'
+      thumbnail: 'assets/iTL_1F_Map.webp'
+      date: '2026.03'
 
     - title: 'Lined Paper Generator'
       description: '罫線つきのメモ用紙を構築して印刷できるWebアプリです。'
@@ -113,22 +136,3 @@ works:
       detail:
           text: 'OSS「AITuberKit」をフォークして開発した、学部のキャラクター「イティエル」と会話できるチャットボットです。2026年の学園祭にて展示しました。会場やSNSで大きな反響を呼び、大変好評でした。中でもリアルタイムに学園祭の進行を説明する機能が、没入感を高めていたように感じています。'
       date: '2026.10'
-
-    - title: 'ambigram-maker'
-      description: '180度回転しても同じ単語として読める日本語アンビグラムの制作支援システムです。2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
-      tags:
-          - 'Web'
-          - 'Python'
-          - '大学'
-      github: 'https://github.com/v76nl/ambigram-maker'
-      thumbnail: 'assets/ambigram-maker.webp'
-      date: '2026.11'
-
-    - title: 'IntenTrip'
-      description: '行く時間と場所をずらして混雑を避ける旅行プランを作成するWebアプリです。DevFest GDGoC Japan Hackathon 2026にてチーム「いいおゼミ」で開発し、決勝（Demo Day）に進出しました。'
-      tags:
-          - 'Web'
-          - 'チーム開発'
-      github: 'https://github.com/Devfest-Hackathon-2026/df-2026-t080'
-      thumbnail: 'assets/intentrip.webp'
-      date: '2026.11'
