@@ -113,3 +113,22 @@ works:
       detail:
           text: 'OSS「AITuberKit」をフォークして開発した、学部のキャラクター「イティエル」と会話できるチャットボットです。2026年の学園祭にて展示しました。会場やSNSで大きな反響を呼び、大変好評でした。中でもリアルタイムに学園祭の進行を説明する機能が、没入感を高めていたように感じています。'
       date: '2026.10'
+
+    - title: 'ambigram-maker'
+      description: '180度回転しても同じ単語として読める日本語アンビグラムの制作支援システムです。2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
+      tags:
+          - 'Web'
+          - 'Python'
+          - '大学'
+      github: 'https://github.com/v76nl/ambigram-maker'
+      thumbnail: 'assets/ambigram-maker.webp'
+      date: '2026.11'
+
+    - title: 'IntenTrip'
+      description: '行く時間と場所をずらして混雑を避ける旅行プランを作成するWebアプリです。DevFest GDGoC Japan Hackathon 2026にてチーム「いいおゼミ」で開発し、決勝（Demo Day）に進出しました。'
+      tags:
+          - 'Web'
+          - 'チーム開発'
+      github: 'https://github.com/Devfest-Hackathon-2026/df-2026-t080'
+      thumbnail: 'assets/intentrip.webp'
+      date: '2026.11'
