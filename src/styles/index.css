@@ -110,7 +110,12 @@
     white-space: normal;
     word-wrap: break-word;
     overflow-wrap: break-word;
-    text-align: left;
+    /* 本のように右端までそろえる。語句のかたまりのままだと字間を広げられないため、文字単位で折り返す */
+    text-align: justify;
+    line-break: strict;
+}
+.intro-text .text-block {
+    display: inline;
 }
 
 /* Organizations */
