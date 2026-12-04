@@ -85,7 +85,9 @@ export function getTextBlocks(blocks) {
         const isLatinStart = /^[A-Za-z0-9]/.test(text);
         const isJapaneseStart = /^[^\x00-\x7F]/.test(text);
         const prevIsLatin = /[A-Za-z0-9]$/.test(prev);
-        const prevIsJapanese = /[^\x00-\x7F]$/.test(prev);
+        // 句読点やかっこの直後は字面に余白があるので、英数字との間をあけない
+        const prevIsJapanese =
+            /[^\x00-\x7F]$/.test(prev) && !/[、。，．「」『』（）]$/.test(prev);
 
         const visualSpaceBefore =
             (prevIsJapanese && isLatinStart) ||
