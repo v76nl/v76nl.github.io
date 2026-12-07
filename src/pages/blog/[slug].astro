@@ -2,7 +2,11 @@
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { getPortfolioData, getTagColor } from '../../utils/data.js';
-import { getPublishedPosts, formatDate } from '../../utils/blog.js';
+import {
+    getPublishedPosts,
+    formatDate,
+    getReadingMinutes,
+} from '../../utils/blog.js';
 import PhraseText from '../../components/PhraseText.astro';
 import '../../styles/blog.css';
 
@@ -17,6 +21,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const profile = getPortfolioData().profile || {};
+const readingMinutes = getReadingMinutes(post.body);
 
 // h2 を親、h3 をその子にした目次
 type TocItem = { slug: string; text: string; children: TocItem[] };
@@ -52,9 +57,18 @@ for (const h of headings) {
     <main id="main-content">
         <article class="container article">
             <header class="article-header">
-                <time class="post-date" datetime={post.data.date.toISOString()}>
-                    {formatDate(post.data.date)}
-                </time>
+                <div class="post-meta">
+                    <time
+                        class="post-date"
+                        datetime={post.data.date.toISOString()}
+                    >
+                        {formatDate(post.data.date)}
+                    </time>
+                    <span class="post-meta-sep" aria-hidden="true">·</span>
+                    <span class="post-reading-time">
+                        {`約${readingMinutes}分で読めます`}
+                    </span>
+                </div>
                 <h1 class="article-title">
                     <PhraseText text={post.data.title} />
                 </h1>

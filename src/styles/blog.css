@@ -103,12 +103,22 @@
     box-shadow: var(--shadow);
     transform: translateY(-2px);
 }
-.post-date {
-    display: block;
+.post-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.post-date,
+.post-meta-sep,
+.post-reading-time {
     font-size: var(--fs-xs);
     color: var(--text-faint);
     letter-spacing: 0.06em;
-    margin-bottom: 6px;
+}
+.post-date {
+    display: inline-block;
 }
 .post-title {
     font-size: var(--fs-lg);
