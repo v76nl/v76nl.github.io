@@ -13,9 +13,9 @@ export function formatDate(date) {
     return `${y}.${m}.${d}`;
 }
 
-/** 日本語記事の推定読了時間（分）を返す（約500文字/分で計算） */
-export function getReadingMinutes(body) {
-    if (!body) return 1;
+/** 日本語記事の文字数と推定読了時間（分）を返す（約500文字/分で計算） */
+export function getReadingStats(body) {
+    if (!body) return { chars: 0, minutes: 1 };
     const text = String(body)
         .replace(/```[\s\S]*?```/g, ' ')
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
@@ -23,5 +23,9 @@ export function getReadingMinutes(body) {
         .replace(/<[^>]+>/g, ' ')
         .replace(/[#>*`~\-|_]/g, '')
         .replace(/\s+/g, '');
-    return Math.max(1, Math.round(text.length / 500));
+    const chars = text.length;
+    return {
+        chars,
+        minutes: Math.max(1, Math.round(chars / 500)),
+    };
 }

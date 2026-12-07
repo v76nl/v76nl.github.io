@@ -1,0 +1,37 @@
+---
+// 記事の公開日・文字数・推定読了時間をまとめて出力する。
+import { formatDate, getReadingStats } from '../utils/blog.js';
+
+interface Props {
+    date: Date;
+    body?: string;
+}
+
+const { date, body } = Astro.props;
+const { chars, minutes } = getReadingStats(body);
+---
+
+<div class="post-meta">
+    <time class="post-date" datetime={date.toISOString()}>
+        {formatDate(date)}
+    </time>
+    <span class="post-meta-sep" aria-hidden="true">·</span>
+    <span
+        class="post-reading-time"
+        aria-label={`文字数 ${chars.toLocaleString('ja-JP')}文字、推定読了時間 ${minutes}分`}
+    >
+        <span>{`${chars.toLocaleString('ja-JP')}文字`}</span>
+        <span aria-hidden="true">/</span>
+        <span class="post-reading-minutes">
+            <svg
+                class="post-reading-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {`${minutes}分`}
+        </span>
+    </span>
+</div>
