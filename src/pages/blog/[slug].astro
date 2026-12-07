@@ -22,6 +22,8 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const profile = getPortfolioData().profile || {};
 const readingMinutes = getReadingMinutes(post.body);
+const canonicalUrl = new URL(`/blog/${post.id}/`, Astro.site).toString();
+const shareCopyText = `${post.data.title}\n${canonicalUrl}`;
 
 // h2 を親、h3 をその子にした目次
 type TocItem = { slug: string; text: string; children: TocItem[] };
@@ -123,6 +125,45 @@ for (const h of headings) {
             <div class="prose">
                 <Content />
             </div>
+            <aside class="article-share" aria-label="この記事をシェア">
+                <p class="article-share-label">この記事をシェア</p>
+                <div class="share-buttons">
+                    <button
+                        type="button"
+                        class="share-btn share-btn--copy"
+                        data-copy-text={shareCopyText}
+                    >
+                        <svg
+                            class="share-icon-stroke share-icon-copy"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="9"
+                                y="9"
+                                width="13"
+                                height="13"
+                                rx="2"
+                                ry="2"></rect>
+                            <path
+                                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                            ></path>
+                        </svg>
+                        <svg
+                            class="share-icon-stroke share-icon-check"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            hidden
+                        >
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="share-copy-label"
+                            >タイトルとURLをコピー</span
+                        >
+                    </button>
+                </div>
+                <p class="sr-only" aria-live="polite" id="share-status"></p>
+            </aside>
         </article>
     </main>
 
@@ -179,6 +220,60 @@ for (const h of headings) {
                 { passive: true }
             );
             update();
+        }
+
+        // シェアボタン（タイトルとURLのコピー）
+        const copyBtn =
+            document.querySelector<HTMLButtonElement>('.share-btn--copy');
+        const shareStatus = document.getElementById('share-status');
+        if (copyBtn) {
+            const label = copyBtn.querySelector('.share-copy-label');
+            const copyIcon =
+                copyBtn.querySelector<SVGElement>('.share-icon-copy');
+            const checkIcon =
+                copyBtn.querySelector<SVGElement>('.share-icon-check');
+            let timer: number | undefined;
+
+            const copyText = async (text: string) => {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                area.remove();
+            };
+
+            copyBtn.addEventListener('click', async () => {
+                const text = copyBtn.dataset.copyText;
+                if (!text) return;
+                try {
+                    await copyText(text);
+                    copyBtn.classList.add('is-copied');
+                    if (label) label.textContent = 'コピーしました';
+                    if (copyIcon) copyIcon.setAttribute('hidden', '');
+                    if (checkIcon) checkIcon.removeAttribute('hidden');
+                    if (shareStatus)
+                        shareStatus.textContent =
+                            '記事のタイトルとURLをクリップボードにコピーしました';
+                    clearTimeout(timer);
+                    timer = window.setTimeout(() => {
+                        copyBtn.classList.remove('is-copied');
+                        if (label) label.textContent = 'タイトルとURLをコピー';
+                        if (copyIcon) copyIcon.removeAttribute('hidden');
+                        if (checkIcon) checkIcon.setAttribute('hidden', '');
+                        if (shareStatus) shareStatus.textContent = '';
+                    }, 2000);
+                } catch {
+                    if (shareStatus)
+                        shareStatus.textContent = 'コピーに失敗しました';
+                }
+            });
         }
     </script>
 </Layout>

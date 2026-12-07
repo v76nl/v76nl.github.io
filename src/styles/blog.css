@@ -350,6 +350,79 @@
     border-top: 1px solid var(--glass-border);
 }
 
+/* シェア */
+.article-share {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--glass-border);
+}
+.article-share-label {
+    margin: 0 0 14px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-muted);
+}
+.share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px 2px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-muted);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition);
+}
+.share-btn:hover {
+    border-color: var(--glass-border-h);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--primary-glow);
+}
+.share-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+.share-btn svg[hidden] {
+    display: none;
+}
+.share-btn--copy.is-copied {
+    border-color: var(--primary);
+    background: var(--primary-glass);
+    color: var(--primary);
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 @media (max-width: 600px) {
     .page-header-inner {
         padding: 14px 20px;
