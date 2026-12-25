@@ -110,7 +110,13 @@ draft: false # true で非公開 (省略可)
 └── src/
     ├── assets/                  - ビルド時に最適化する画像 (アイコン, 記事の画像)
     ├── components/
-    │   └── PhraseText.astro     - 見出しを語句の切れ目でだけ折り返すように出力
+    │   ├── BackLink.astro       - 戻るリンク
+    │   ├── Footer.astro         - フッター
+    │   ├── IconLink.astro       - アイコン付きリンク
+    │   ├── PageHeader.astro     - 下層ページのヘッダー
+    │   ├── PhraseText.astro     - 見出しを語句の切れ目でだけ折り返すように出力
+    │   ├── PostMeta.astro       - 記事の公開日・文字数・推定読了時間
+    │   └── TagList.astro        - タグの一覧
     ├── data/                    - YAML形式のデータソース
     │   ├── works.yaml           - 制作物・人物データ
     │   └── univ-extensions.yaml - 開発した拡張機能データ

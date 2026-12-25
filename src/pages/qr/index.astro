@@ -1,5 +1,6 @@
 ---
 import QRCode from 'qrcode';
+import BackLink from '../../components/BackLink.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getPortfolioData, ICONS } from '../../utils/data.js';
 import '../../styles/qr.css';
@@ -55,16 +56,7 @@ const qrItems = await Promise.all(
     <div class="qr-page-container">
         <!-- ヘッダー -->
         <header class="qr-header">
-            <a href="/" class="back-link" aria-label="ポートフォリオに戻る">
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"
-                >
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                戻る
-            </a>
+            <BackLink href="/" aria-label="ポートフォリオに戻る">戻る</BackLink>
         </header>
 
         <main id="main-content">
@@ -151,9 +143,6 @@ const qrItems = await Promise.all(
     </div>
 
     <script>
-        import { ACTIVE_THEME, applyTheme } from '../../scripts/common.js';
-        applyTheme(ACTIVE_THEME);
-
         const tabBtns = document.querySelectorAll('.qr-tab-btn');
         const qrCards = document.querySelectorAll('.qr-card');
         const modal = document.getElementById('qr-modal');

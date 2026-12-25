@@ -574,6 +574,55 @@ a {
     display: none;
 }
 
+/* 下層ページのヘッダー */
+.page-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    background: hsla(var(--hue-bg), 25%, 97%, 0.8);
+}
+.page-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 28px;
+    max-width: 920px;
+    margin: 0 auto;
+}
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--primary);
+}
+.back-link svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.page-header-sep {
+    color: var(--text-faint);
+    font-size: var(--fs-sm);
+}
+.page-header-title {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
 /* Footer */
 .footer {
     border-top: 1px solid var(--glass-border);

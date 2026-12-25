@@ -1,12 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getPortfolioData, getTagColor } from '../../utils/data.js';
+import { getPortfolioData } from '../../utils/data.js';
 import { getPublishedPosts } from '../../utils/blog.js';
+import Footer from '../../components/Footer.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TagList from '../../components/TagList.astro';
 import PhraseText from '../../components/PhraseText.astro';
 import PostMeta from '../../components/PostMeta.astro';
 import '../../styles/blog.css';
 
-const profile = getPortfolioData().profile || {};
+const profile = getPortfolioData().profile;
 const posts = await getPublishedPosts();
 ---
 
@@ -14,18 +17,9 @@ const posts = await getPublishedPosts();
     title={`Blog | ${profile.name}`}
     description="開発や日々の気づきについてのブログ。"
 >
-    <header class="page-header" role="banner">
-        <div class="page-header-inner">
-            <a href="/" class="back-link" aria-label="ポートフォリオに戻る">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                戻る
-            </a>
-            <span class="page-header-sep" aria-hidden="true">/</span>
-            <span class="page-header-title">Blog</span>
-        </div>
-    </header>
+    <PageHeader title="Blog" backHref="/" backLabel="ポートフォリオに戻る"
+        >戻る</PageHeader
+    >
 
     <main id="main-content">
         <section class="blog-hero" aria-label="ページ概要">
@@ -56,18 +50,10 @@ const posts = await getPublishedPosts();
                                         </p>
                                     )}
                                     {post.data.tags.length > 0 && (
-                                        <div class="post-tags">
-                                            {post.data.tags.map((tag) => (
-                                                <span
-                                                    class="tag"
-                                                    data-color={getTagColor(
-                                                        tag
-                                                    )}
-                                                >
-                                                    {tag}
-                                                </span>
-                                            ))}
-                                        </div>
+                                        <TagList
+                                            tags={post.data.tags}
+                                            class="post-tags"
+                                        />
                                     )}
                                 </a>
                             </li>
@@ -78,16 +64,5 @@ const posts = await getPublishedPosts();
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p class="footer-copy">
-                {`© ${new Date().getFullYear()} ${profile.name}`}
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        import { ACTIVE_THEME, applyTheme } from '../../scripts/common.js';
-        applyTheme(ACTIVE_THEME);
-    </script>
+    <Footer name={profile.name} />
 </Layout>

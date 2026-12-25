@@ -63,5 +63,10 @@ const displayTitle = import.meta.env.DEV ? `[DEV] ${title}` : title;
         <div class="hero-orb hero-orb--secondary" aria-hidden="true"></div>
 
         <slot />
+
+        <script>
+            import { ACTIVE_THEME, applyTheme } from '../scripts/common.js';
+            applyTheme(ACTIVE_THEME);
+        </script>
     </body>
 </html>

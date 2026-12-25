@@ -1,18 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import {
-    getPortfolioData,
-    getUnivExtensionsData,
-    getTagColor,
-    ICONS,
-} from '../../utils/data.js';
+import Footer from '../../components/Footer.astro';
+import IconLink from '../../components/IconLink.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TagList from '../../components/TagList.astro';
+import { getPortfolioData, getUnivExtensionsData } from '../../utils/data.js';
 import '../../styles/univ-extensions.css';
 
-const portfolioData = getPortfolioData();
-const profile = portfolioData.profile || {};
-
-const data = getUnivExtensionsData();
-const extensions = data.extensions || [];
+const { profile } = getPortfolioData();
+const { extensions } = getUnivExtensionsData();
 
 const STATUS_LABEL = {
     archived: 'アーカイブ',
@@ -22,20 +18,11 @@ const STATUS_LABEL = {
 
 <Layout title={`University Custom Chrome Extensions | ${profile.name}`}>
     <!-- 固定ヘッダー -->
-    <header class="page-header" role="banner">
-        <div class="page-header-inner">
-            <a href="/" class="back-link" aria-label="ポートフォリオに戻る">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                戻る
-            </a>
-            <span class="page-header-sep" aria-hidden="true">/</span>
-            <span class="page-header-title"
-                >University Custom Chrome Extensions</span
-            >
-        </div>
-    </header>
+    <PageHeader
+        title="University Custom Chrome Extensions"
+        backHref="/"
+        backLabel="ポートフォリオに戻る">戻る</PageHeader
+    >
 
     <main id="main-content">
         <!-- ページヒーロー -->
@@ -74,7 +61,7 @@ const STATUS_LABEL = {
 
         <!-- 拡張機能グリッド -->
         <div class="container">
-            <div class="works-grid" id="ext-grid" aria-label="拡張機能一覧">
+            <div class="works-grid" aria-label="拡張機能一覧">
                 {
                     extensions.map((ext, i) => {
                         const status = ext.status ?? 'active';
@@ -100,33 +87,24 @@ const STATUS_LABEL = {
                                     <p class="work-description">
                                         {ext.description || ''}
                                     </p>
-                                    <div class="work-tags" aria-label="タグ">
-                                        {(ext.tags ?? []).map((tag) => (
-                                            <span
-                                                class="tag"
-                                                data-color={getTagColor(tag)}
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
+                                    <TagList
+                                        tags={ext.tags ?? []}
+                                        class="work-tags"
+                                        aria-label="タグ"
+                                    />
                                     {ext.github && (
                                         <div
                                             class="work-links"
                                             style="margin-top:auto; justify-content: flex-end; padding-top: 12px; border-top: 1px solid var(--glass-border);"
                                         >
-                                            <a
+                                            <IconLink
                                                 href={ext.github}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                icon="github"
                                                 class="work-link"
                                                 aria-label={`${ext.title}のリポジトリ`}
                                             >
-                                                <Fragment
-                                                    set:html={ICONS.github}
-                                                />{' '}
                                                 GitHub
-                                            </a>
+                                            </IconLink>
                                         </div>
                                     )}
                                 </div>
@@ -139,49 +117,22 @@ const STATUS_LABEL = {
     </main>
 
     <!-- フッター -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p class="footer-copy">
-                {`© ${new Date().getFullYear()} ${profile.name}`}
-            </p>
-            <div class="footer-links">
-                {
-                    profile.github && (
-                        <a
-                            href="https://github.com/v76nl?tab=repositories&q=crx"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="footer-link"
-                            aria-label="GitHub で関連リポジトリを見る"
-                        >
-                            <Fragment set:html={ICONS.github} />
-                        </a>
-                    )
-                }
-                {
-                    profile.x && (
-                        <a
-                            href={profile.x}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="footer-link"
-                            aria-label="X"
-                        >
-                            <Fragment set:html={ICONS.x} />
-                        </a>
-                    )
-                }
-            </div>
-        </div>
-    </footer>
+    <Footer
+        name={profile.name}
+        links={[
+            {
+                href:
+                    profile.github &&
+                    `${profile.github}?tab=repositories&q=crx`,
+                icon: 'github',
+                label: 'GitHub で関連リポジトリを見る',
+            },
+            { href: profile.x, icon: 'x', label: 'X' },
+        ]}
+    />
 
     <script>
-        import {
-            ACTIVE_THEME,
-            applyTheme,
-            observeElements,
-        } from '../../scripts/common.js';
-        applyTheme(ACTIVE_THEME);
+        import { observeElements } from '../../scripts/common.js';
         setTimeout(observeElements, 50);
     </script>
 </Layout>

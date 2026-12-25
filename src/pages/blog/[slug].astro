@@ -1,8 +1,11 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { getPortfolioData, getTagColor } from '../../utils/data.js';
+import { getPortfolioData } from '../../utils/data.js';
 import { getPublishedPosts } from '../../utils/blog.js';
+import Footer from '../../components/Footer.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TagList from '../../components/TagList.astro';
 import PhraseText from '../../components/PhraseText.astro';
 import PostMeta from '../../components/PostMeta.astro';
 import '../../styles/blog.css';
@@ -17,7 +20,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const profile = getPortfolioData().profile || {};
+const profile = getPortfolioData().profile;
 const canonicalUrl = new URL(`/blog/${post.id}/`, Astro.site).toString();
 const shareCopyText = `${post.data.title}\n${canonicalUrl}`;
 
@@ -39,18 +42,9 @@ for (const h of headings) {
     ogType="article"
     publishedTime={post.data.date}
 >
-    <header class="page-header" role="banner">
-        <div class="page-header-inner">
-            <a href="/blog/" class="back-link" aria-label="記事一覧に戻る">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                記事一覧
-            </a>
-            <span class="page-header-sep" aria-hidden="true">/</span>
-            <span class="page-header-title">Blog</span>
-        </div>
-    </header>
+    <PageHeader title="Blog" backHref="/blog/" backLabel="記事一覧に戻る"
+        >記事一覧</PageHeader
+    >
 
     <main id="main-content">
         <article class="container article">
@@ -61,13 +55,7 @@ for (const h of headings) {
                 </h1>
                 {
                     post.data.tags.length > 0 && (
-                        <div class="post-tags">
-                            {post.data.tags.map((tag) => (
-                                <span class="tag" data-color={getTagColor(tag)}>
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
+                        <TagList tags={post.data.tags} class="post-tags" />
                     )
                 }
             </header>
@@ -152,18 +140,9 @@ for (const h of headings) {
         </article>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p class="footer-copy">
-                {`© ${new Date().getFullYear()} ${profile.name}`}
-            </p>
-        </div>
-    </footer>
+    <Footer name={profile.name} />
 
     <script>
-        import { ACTIVE_THEME, applyTheme } from '../../scripts/common.js';
-        applyTheme(ACTIVE_THEME);
-
         // 広い画面では目次を横に常に開いておき、読んでいる見出しを示す
         const details =
             document.querySelector<HTMLDetailsElement>('.toc-details');
