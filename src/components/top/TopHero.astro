@@ -1,0 +1,66 @@
+---
+// 縦書きの自己紹介と、言葉に触れると替わる作品の画像。
+// 改行位置は home.yaml の行で固定し、ブラウザごとの折り返しの差が出ないようにしている。
+// 縦書きのボタンは古い Safari で崩れるため、ラジオボタンとラベルで切り替える。
+import PhraseText from '../PhraseText.astro';
+
+const { statement } = Astro.props;
+const picks = statement.flat().filter((part) => part.work);
+---
+
+<section class="top-hero top-wrap" aria-label="自己紹介">
+    <h1 class="top-statement">
+        {
+            statement.map((line) => (
+                <span class="top-line">
+                    {line.map((part) =>
+                        part.work ? (
+                            <label class="top-pick">
+                                <input
+                                    type="radio"
+                                    name="top-pick"
+                                    checked={part === picks[0]}
+                                />
+                                <span>{part.text}</span>
+                            </label>
+                        ) : (
+                            part.text
+                        )
+                    )}
+                </span>
+            ))
+        }
+    </h1>
+    <div class="top-shots">
+        {
+            picks.map(({ work, rotate, rotateAlt }, i) => (
+                <button
+                    type="button"
+                    class:list={['top-shot', { 'is-active': i === 0 }]}
+                    data-dialog={work.dialogId}
+                    aria-haspopup="dialog"
+                >
+                    <span class="top-shot-frame">
+                        {rotate ? (
+                            <img
+                                class="top-shot-rotate"
+                                src={`/${rotate}`}
+                                alt={rotateAlt}
+                            />
+                        ) : (
+                            <img src={`/${work.thumbnail}`} alt="" />
+                        )}
+                    </span>
+                    <span class="top-shot-name">{work.name}</span>
+                    <span class="top-shot-lead">
+                        <PhraseText text={work.lead} />
+                    </span>
+                </button>
+            ))
+        }
+    </div>
+</section>
+
+<script>
+    import '../../scripts/top/hero.js';
+</script>

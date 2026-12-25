@@ -1,0 +1,18 @@
+---
+import PhraseText from '../PhraseText.astro';
+
+const { work } = Astro.props;
+---
+
+<article class="top-work">
+    <img src={`/${work.thumbnail}`} alt="" loading="lazy" />
+    <h3>
+        <button type="button" data-dialog={work.dialogId} aria-haspopup="dialog"
+            >{work.name}</button
+        >
+    </h3>
+    <p class="top-work-lead"><PhraseText text={work.lead} /></p>
+    <p class="top-work-notes">
+        {[work.date, ...(work.notes ?? [])].map((note) => <span>{note}</span>)}
+    </p>
+</article>

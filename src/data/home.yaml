@@ -1,0 +1,54 @@
+# トップページの構成。制作物は works.yaml の title で指定する
+home:
+    # 自己紹介の一文。1項目が縦書きの1行になる。work を付けた言葉に触れると、その作品が出る
+    statement:
+        - - text: '大学の'
+          - text: '時間割'
+            work: 'Chuinfo (Android)'
+          - text: '、'
+          - text: '奨学金'
+            work: 'Chuo Scholarship'
+          - text: '、'
+          - text: '地図'
+            work: 'iTL 1F Map'
+          - text: 'から、'
+        - - text: '混雑を避ける旅行プラン'
+            work: 'IntenTrip'
+          - text: '、'
+        - - text: '逆さでも読める文字'
+            work: 'ambigram-maker'
+            rotate: 'assets/ambigram-sunday.webp'
+            rotateAlt: '逆さにしても読める「日曜日」の文字'
+          - text: 'づくりまで、'
+        - - text: 'さまざまなツールをつくっている'
+        - - text: '学生エンジニアです。'
+
+    facts:
+        - title: '学ぶ'
+          text: '文系の情報学部に通う29卒の学生です。人間中心設計 (HCD) とデータサイエンスを学んでいます。'
+        - title: 'つくる'
+          text: '使う人が迷わない画面や情報の伝わり方を考えながら、主にWebアプリをつくっています。'
+        - title: '集まる'
+          text: '学生の技術コミュニティ「GDGoC Chuo」の運営メンバーとして、講習会やハッカソンを開いています。'
+
+    groups:
+        - title: '大学生活を便利にする'
+          works:
+              - 'Chuinfo (Android)'
+              - 'University Custom Chrome Extensions'
+              - 'Chuo Scholarship'
+              - 'iTL 1F Map'
+              - 'English Vocabulary Quiz'
+              - 'Lined Paper Generator'
+        - title: '文字や立体をつくる'
+          works:
+              - 'ambigram-maker'
+              - 'Xtrudy'
+        - title: '学部のキャラクターと遊ぶ'
+          works:
+              - 'iThiel Chatbot'
+              - 'teThieL'
+        - title: '便利なツール'
+          works:
+              - 'IntenTrip'
+              - 'file-toss'

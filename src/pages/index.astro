@@ -1,132 +1,143 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Footer from '../components/Footer.astro';
-import IconLink from '../components/IconLink.astro';
-import OrganizationsSection from '../components/home/OrganizationsSection.astro';
-import SkillsSection from '../components/home/SkillsSection.astro';
-import WorksSection from '../components/home/WorksSection.astro';
-import ActivitiesSection from '../components/home/ActivitiesSection.astro';
-import { getPortfolioData } from '../utils/data.js';
-import { getTextBlocks } from '../scripts/common.js';
+import PhraseText from '../components/PhraseText.astro';
+import OrgDialog from '../components/top/OrgDialog.astro';
+import TopHero from '../components/top/TopHero.astro';
+import TopSection from '../components/top/TopSection.astro';
+import WorkDialog from '../components/top/WorkDialog.astro';
+import WorkItem from '../components/top/WorkItem.astro';
+import { getHomeData } from '../utils/data.js';
+import { ICONS } from '../scripts/common.js';
 import { getPublishedPosts, formatDate } from '../utils/blog.js';
-import '../styles/index.css';
+import '../styles/top.css';
 
-const data = getPortfolioData();
-const { profile, organizations, works, skills } = data;
+const { profile, statement, facts, groups, organizations, activities } =
+    getHomeData();
 
-// 活動記録: activities.yaml の項目に、公開済みのブログ記事を加えて新しい順に並べる
-// 日付は 'YYYY.MM' の文字列なので文字列比較で並べられる (同じ月は記事を先にする)
+// ブログ記事と外部の活動記録を、日付 (YYYY.MM または YYYY.MM.DD) の新しい順に並べる
 const posts = await getPublishedPosts();
-const postActivities = posts.map((post) => ({
-    date: formatDate(post.data.date).slice(0, 7),
-    title: post.data.title,
-    url: `/blog/${post.id}/`,
-}));
-const activities = [...postActivities, ...data.activities].sort((a, b) =>
-    (b.date ?? '').localeCompare(a.date ?? '')
-);
+const records = [
+    ...posts.map((post) => ({
+        date: formatDate(post.data.date),
+        title: post.data.title,
+        url: `/blog/${post.id}/`,
+        external: false,
+    })),
+    ...activities.map((activity) => ({ ...activity, external: true })),
+].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<Layout title={`Portfolio | ${profile.name}`}>
-    <main id="main-content">
-        <section id="hero" class="section hero" aria-label="プロフィール">
-            <div class="container hero-content">
-                <h1 class="hero-name" elementtiming="LCP">{profile.name}</h1>
-                <p class="hero-tagline">{profile.tagline}</p>
-                <div class="hero-links">
-                    {
-                        profile.github && (
-                            <IconLink
-                                href={profile.github}
-                                icon="github"
-                                class="btn-social btn-github"
-                                aria-label="GitHub"
-                            >
-                                GitHub
-                            </IconLink>
-                        )
-                    }
-                    {
-                        profile.x && (
-                            <IconLink
-                                href={profile.x}
-                                icon="x"
-                                class="btn-social btn-x"
-                                aria-label="X"
-                            >
-                                X
-                            </IconLink>
-                        )
-                    }
-                </div>
-            </div>
-            <div class="hero-scroll-hint" aria-hidden="true">
-                <span class="scroll-line"></span>
-            </div>
-        </section>
+<Layout title={`Portfolio | ${profile.name}`} plainClass="top">
+    <header class="top-header top-wrap">
+        <span class="top-name">{profile.name}</span>
+        <nav class="top-nav" aria-label="メイン">
+            <a href="#works">制作物</a>
+            <a href="#blog">ブログ</a>
+            <a href={profile.github}>GitHub</a>
+            <a href={profile.x}>X</a>
+        </nav>
+    </header>
 
-        <section id="intro" class="section" aria-label="人物">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <h2 class="section-title">人物</h2>
-                </div>
-                <p class="intro-text fade-up">
+    <main id="main-content">
+        <TopHero statement={statement} />
+
+        <dl class="top-facts top-wrap">
+            {
+                facts.map((fact) => (
+                    <div class="top-fact">
+                        <dt>{fact.title}</dt>
+                        <dd>
+                            <PhraseText text={fact.text} />
+                        </dd>
+                    </div>
+                ))
+            }
+        </dl>
+
+        <div id="works" class="top-wrap">
+            {
+                groups.map((group) => (
+                    <TopSection title={group.title}>
+                        <div class="top-works">
+                            {group.works.map((work) => (
+                                <WorkItem work={work} />
+                            ))}
+                        </div>
+                    </TopSection>
+                ))
+            }
+        </div>
+
+        {
+            groups
+                .flatMap((group) => group.works)
+                .map((work) => <WorkDialog work={work} />)
+        }
+
+        <div class="top-wrap">
+            <TopSection title="所属">
+                <ul class="top-orgs">
                     {
-                        getTextBlocks(profile.about).map((b) => (
-                            <>
-                                {b.literalSpaceBefore ? ' ' : ''}
-                                {b.visualSpaceBefore ? (
-                                    <span
-                                        class="visual-space"
-                                        aria-hidden="true"
+                        organizations.map((org) => (
+                            <li>
+                                {org.dialogId ? (
+                                    <button
+                                        type="button"
+                                        class="top-org-name"
+                                        data-dialog={org.dialogId}
+                                        aria-haspopup="dialog"
                                     >
-                                        {' '}
-                                    </span>
+                                        <PhraseText text={org.name} />
+                                    </button>
                                 ) : (
-                                    ''
+                                    <a class="top-org-name" href={org.url}>
+                                        <PhraseText text={org.name} />
+                                        <Fragment set:html={ICONS.external} />
+                                    </a>
                                 )}
-                                <span class="text-block">{b.text}</span>
-                            </>
+                                <span>{org.role}</span>
+                                <span class="top-org-period">{org.period}</span>
+                            </li>
                         ))
                     }
-                </p>
-            </div>
-        </section>
-
-        <OrganizationsSection organizations={organizations} />
-        {skills.length > 0 && <SkillsSection skills={skills} />}
-        <WorksSection works={works} />
-        {activities.length > 0 && <ActivitiesSection activities={activities} />}
-    </main>
-
-    <Footer
-        name={profile.name}
-        links={[
-            { href: profile.github, icon: 'github', label: 'GitHub' },
-            { href: profile.x, icon: 'x', label: 'X' },
-        ]}
-    />
-
-    <div id="org-modal" class="modal" aria-hidden="true">
-        <div class="modal-overlay" id="modal-overlay"></div>
-        <div
-            class="modal-container"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-        >
-            <header class="modal-header">
-                <h2 class="modal-title" id="modal-title"></h2>
-                <button class="modal-close" id="modal-close" aria-label="閉じる"
-                    >&times;</button
-                >
-            </header>
-            <div class="modal-content" id="modal-content"></div>
-            <footer class="modal-footer" id="modal-footer"></footer>
+                </ul>
+            </TopSection>
         </div>
-    </div>
 
-    <script>
-        import '../scripts/home/index.js';
-    </script>
+        {
+            organizations
+                .filter((org) => org.dialogId)
+                .map((org) => <OrgDialog org={org} />)
+        }
+
+        <div id="blog" class="top-wrap">
+            <TopSection title="ブログ・活動記録">
+                <ul class="top-posts">
+                    {
+                        records.map(({ date, title, url, external }) => (
+                            <li>
+                                <a href={url}>
+                                    <time datetime={date.replaceAll('.', '-')}>
+                                        {date}
+                                    </time>
+                                    <span class="top-post-title">
+                                        <PhraseText text={title} />
+                                        {external && (
+                                            <Fragment
+                                                set:html={ICONS.external}
+                                            />
+                                        )}
+                                    </span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </TopSection>
+        </div>
+    </main>
 </Layout>
+
+<script>
+    import '../scripts/top/dialog.js';
+</script>

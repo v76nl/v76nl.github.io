@@ -1,0 +1,12 @@
+---
+import PhraseText from '../PhraseText.astro';
+
+interface Props {
+    title: string;
+}
+---
+
+<section class="top-section">
+    <h2 class="top-section-title"><PhraseText text={Astro.props.title} /></h2>
+    <div class="top-section-body"><slot /></div>
+</section>

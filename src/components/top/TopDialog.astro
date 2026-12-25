@@ -1,0 +1,25 @@
+---
+// 押すと開く説明の枠。見出しには slot 側で `<id>-title` の id を付ける
+interface Props {
+    id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<dialog id={id} class="top-dialog" aria-labelledby={`${id}-title`}>
+    <div class="top-dialog-body">
+        <form method="dialog">
+            <button class="top-dialog-close" aria-label="閉じる">
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"><path d="M5 5l14 14M19 5L5 19"></path></svg
+                >
+            </button>
+        </form>
+        <slot />
+    </div>
+</dialog>
