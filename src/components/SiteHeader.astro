@@ -1,0 +1,30 @@
+---
+// 全ページ共通の上部メニュー
+import { getPortfolioData } from '../utils/data.js';
+
+const { profile } = getPortfolioData();
+const { pathname } = Astro.url;
+const isTop = pathname === '/';
+const isBlog = pathname.startsWith('/blog');
+---
+
+<header class="site-header wrap">
+    {
+        isTop ? (
+            <span class="site-name">{profile.name}</span>
+        ) : (
+            <a class="site-name" href="/">
+                {profile.name}
+            </a>
+        )
+    }
+    <nav class="site-nav" aria-label="メイン">
+        <a href={isTop ? '#works' : '/#works'}>制作物</a>
+        <a
+            href={isTop ? '#blog' : '/blog/'}
+            aria-current={isBlog ? 'true' : undefined}>ブログ</a
+        >
+        <a href={profile.github}>GitHub</a>
+        <a href={profile.x}>X</a>
+    </nav>
+</header>

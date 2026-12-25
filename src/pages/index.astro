@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageSection from '../components/PageSection.astro';
 import PhraseText from '../components/PhraseText.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import OrgDialog from '../components/top/OrgDialog.astro';
 import TopHero from '../components/top/TopHero.astro';
-import TopSection from '../components/top/TopSection.astro';
 import WorkDialog from '../components/top/WorkDialog.astro';
 import WorkItem from '../components/top/WorkItem.astro';
 import { getHomeData } from '../utils/data.js';
@@ -27,21 +28,13 @@ const records = [
 ].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<Layout title={`Portfolio | ${profile.name}`} plainClass="top">
-    <header class="top-header top-wrap">
-        <span class="top-name">{profile.name}</span>
-        <nav class="top-nav" aria-label="メイン">
-            <a href="#works">制作物</a>
-            <a href="#blog">ブログ</a>
-            <a href={profile.github}>GitHub</a>
-            <a href={profile.x}>X</a>
-        </nav>
-    </header>
+<Layout title={`Portfolio | ${profile.name}`} bodyClass="top">
+    <SiteHeader />
 
     <main id="main-content">
         <TopHero statement={statement} />
 
-        <dl class="top-facts top-wrap">
+        <dl class="top-facts wrap">
             {
                 facts.map((fact) => (
                     <div class="top-fact">
@@ -54,16 +47,16 @@ const records = [
             }
         </dl>
 
-        <div id="works" class="top-wrap">
+        <div id="works" class="wrap">
             {
                 groups.map((group) => (
-                    <TopSection title={group.title}>
+                    <PageSection title={group.title}>
                         <div class="top-works">
                             {group.works.map((work) => (
                                 <WorkItem work={work} />
                             ))}
                         </div>
-                    </TopSection>
+                    </PageSection>
                 ))
             }
         </div>
@@ -74,8 +67,8 @@ const records = [
                 .map((work) => <WorkDialog work={work} />)
         }
 
-        <div class="top-wrap">
-            <TopSection title="所属">
+        <div class="wrap">
+            <PageSection title="所属">
                 <ul class="top-orgs">
                     {
                         organizations.map((org) => (
@@ -101,7 +94,7 @@ const records = [
                         ))
                     }
                 </ul>
-            </TopSection>
+            </PageSection>
         </div>
 
         {
@@ -110,9 +103,9 @@ const records = [
                 .map((org) => <OrgDialog org={org} />)
         }
 
-        <div id="blog" class="top-wrap">
-            <TopSection title="ブログ・活動記録">
-                <ul class="top-posts">
+        <div id="blog" class="wrap">
+            <PageSection title="ブログ・活動記録">
+                <ul class="posts">
                     {
                         records.map(({ date, title, url, external }) => (
                             <li>
@@ -120,7 +113,7 @@ const records = [
                                     <time datetime={date.replaceAll('.', '-')}>
                                         {date}
                                     </time>
-                                    <span class="top-post-title">
+                                    <span class="posts-title">
                                         <PhraseText text={title} />
                                         {external && (
                                             <Fragment
@@ -133,7 +126,7 @@ const records = [
                         ))
                     }
                 </ul>
-            </TopSection>
+            </PageSection>
         </div>
     </main>
 </Layout>

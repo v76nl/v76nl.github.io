@@ -10,8 +10,7 @@ interface Props {
     ogType?: 'website' | 'article';
     /** ogType が 'article' のときの公開日 */
     publishedTime?: Date;
-    /** 渡すと背景の装飾を出さず、body にこのクラスを付ける */
-    plainClass?: string;
+    bodyClass?: string;
 }
 
 const {
@@ -20,7 +19,7 @@ const {
     ogImage = '/og-image.png',
     ogType = 'website',
     publishedTime,
-    plainClass,
+    bodyClass,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site);
@@ -59,29 +58,9 @@ const displayTitle = import.meta.env.DEV ? `[DEV] ${title}` : title;
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImageURL} />
     </head>
-    <body class={plainClass}>
+    <body class={bodyClass}>
         <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
-        {
-            !plainClass && (
-                <>
-                    <div class="noise-overlay" aria-hidden="true" />
-                    <div
-                        class="hero-orb hero-orb--primary"
-                        aria-hidden="true"
-                    />
-                    <div
-                        class="hero-orb hero-orb--secondary"
-                        aria-hidden="true"
-                    />
-                </>
-            )
-        }
 
         <slot />
-
-        <script>
-            import { ACTIVE_THEME, applyTheme } from '../scripts/common.js';
-            applyTheme(ACTIVE_THEME);
-        </script>
     </body>
 </html>

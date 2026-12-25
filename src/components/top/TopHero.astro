@@ -8,7 +8,7 @@ const { statement } = Astro.props;
 const picks = statement.flat().filter((part) => part.work);
 ---
 
-<section class="top-hero top-wrap" aria-label="自己紹介">
+<section class="top-hero wrap" aria-label="自己紹介">
     <h1 class="top-statement">
         {
             statement.map((line) => (

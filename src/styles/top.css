@@ -1,67 +1,18 @@
 .top {
-    --ink: #141414;
-    --accent: #c92a10;
-    --line: #dcdcdc;
-    --sub: #595959;
-    --primary: var(--accent);
-
-    background: #fff;
-    color: var(--ink);
-    font-family:
-        'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', sans-serif;
     /* 語句の切れ目 (PhraseText の wbr) でだけ折り返す */
     word-break: keep-all;
     overflow-wrap: anywhere;
 }
 
-.top :focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
-    border-radius: 0;
-}
-
-.top main a,
-.top-nav a {
+.top main a {
     text-decoration: none;
     transition: color 0.2s;
 }
 
 .top main a:hover,
 .top main button:hover,
-.top-work:hover h3,
-.top-nav a:hover {
+.top-work:hover h3 {
     color: var(--accent);
-}
-
-.top-wrap {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding-inline: clamp(20px, 5vw, 64px);
-}
-
-.top-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding-top: 28px;
-}
-
-.top-name {
-    font-family: var(--font-mincho);
-    font-size: 26px;
-    font-weight: 900;
-}
-
-.top-nav {
-    display: flex;
-    gap: 24px;
-    font-size: 15px;
-    font-weight: 500;
-}
-
-.top-nav a {
-    padding: 12px 0;
 }
 
 /* 自己紹介。広い画面では一文が右、狭い画面では一文が上になる */
@@ -212,29 +163,6 @@
     line-height: 1.9;
 }
 
-/* 見出しを左、中身を右に置く区画。狭い画面では縦に積む */
-.top-section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px 56px;
-    padding: 24px 0 88px;
-    border-top: 1px solid var(--ink);
-}
-
-.top-section-title {
-    flex: 1 1 230px;
-    font-family: var(--font-mincho);
-    font-size: 28px;
-    font-weight: 900;
-    line-height: 1.55;
-    text-wrap: balance;
-}
-
-.top-section-body {
-    flex: 999 1 min(660px, 100%);
-    min-width: 0;
-}
-
 .top-works {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
@@ -339,34 +267,7 @@
     }
 }
 
-.top-posts {
-    display: grid;
-    gap: 26px;
-    list-style: none;
-}
-
-.top-posts a {
-    display: block;
-}
-
-.top-posts time {
-    font-size: 14px;
-    color: var(--sub);
-    font-variant-numeric: tabular-nums;
-}
-
-.top-post-title {
-    display: block;
-    margin-top: 2px;
-    font-family: var(--font-mincho);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.65;
-    text-wrap: balance;
-}
-
-.top-org-name svg,
-.top-post-title svg {
+.top-org-name svg {
     width: 0.8em;
     height: 0.8em;
     margin-left: 0.4em;
