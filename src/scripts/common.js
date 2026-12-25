@@ -98,7 +98,6 @@ export function getTextBlocks(blocks) {
             text,
             visualSpaceBefore,
             literalSpaceBefore,
-            className: 'text-block',
         };
     });
 }

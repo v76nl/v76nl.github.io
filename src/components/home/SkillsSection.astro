@@ -1,0 +1,158 @@
+---
+import * as simpleIcons from 'simple-icons';
+import logosSet from '@iconify-json/logos/icons.json';
+import skillIconsSet from '@iconify-json/skill-icons/icons.json';
+
+const { skills } = Astro.props;
+
+// 技能: レベルごとの軌道(内側ほど習熟)と、レベルを持たない領域(Domains)に分ける
+const SKILL_LEVELS = ['メイン', 'サブ', '勉強中'];
+// 輪ごとの開始角(度)。輪の間隔がチップの直径より広いので、重なりは起きない
+const RING_PHASES = [20, -75, -10];
+// アイコンは Simple Icons (CC0)。商標は各社に帰属する
+const getSkillIcon = (slug) => {
+    const icon =
+        simpleIcons[`si${slug.charAt(0).toUpperCase()}${slug.slice(1)}`];
+    return icon ? { path: icon.path, hex: icon.hex } : null;
+};
+// 多色のロゴは Iconify のセットから使う (logos: CC0 / skill-icons: MIT)
+const ICON_SETS = { logos: logosSet, 'skill-icons': skillIconsSet };
+const getSkillLogo = (key) => {
+    const [setName, name] = key.split(':');
+    const set = ICON_SETS[setName];
+    const icon = set?.icons[name];
+    if (!icon) return null;
+    return {
+        body: icon.body,
+        viewBox: `0 0 ${icon.width ?? set.width ?? 16} ${icon.height ?? set.height ?? 16}`,
+    };
+};
+const allSkillItems = skills.flatMap((g) =>
+    (g.items ?? []).map((item) => ({ ...item, category: g.category }))
+);
+const skillRings = SKILL_LEVELS.map((level, ri) => {
+    const items = allSkillItems.filter((s) => s.level === level);
+    return {
+        level,
+        items: items.map((s, i) => ({
+            ...s,
+            angle:
+                Math.round((RING_PHASES[ri] + (360 / items.length) * i) * 10) /
+                10,
+            iconData: s.icon ? getSkillIcon(s.icon) : null,
+            logoData: s.logo ? getSkillLogo(s.logo) : null,
+            mono: s.monogram ?? s.name.slice(0, 2),
+        })),
+    };
+}).filter((ring) => ring.items.length > 0);
+const skillDomains = allSkillItems.filter((s) => !s.level);
+---
+
+<section id="skills" class="section" aria-label="技能">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2 class="section-title">技能</h2>
+        </div>
+        <div class="skills-orbit fade-up">
+            <ul class="orbit-legend" aria-hidden="true">
+                {
+                    skillRings.map((ring) => (
+                        <li data-level={ring.level}>
+                            <span class="orbit-dot" />
+                            {ring.level}
+                        </li>
+                    ))
+                }
+            </ul>
+            <div class="orbit" id="orbit">
+                <div class="orbit-core" aria-hidden="true">
+                    <span class="orbit-core-level" id="orbit-level"></span>
+                    <span class="orbit-core-name" id="orbit-name">
+                        Skills
+                    </span>
+                </div>
+                {
+                    skillRings.map((ring, ri) => (
+                        <ol
+                            class="orbit-ring"
+                            style={`--ring:${ri}`}
+                            data-level={ring.level}
+                            aria-label={`${ring.level}の技能`}
+                        >
+                            {ring.items.map((s) => (
+                                <li
+                                    class="orbit-item"
+                                    style={`--a:${s.angle}deg`}
+                                >
+                                    <button
+                                        type="button"
+                                        class="orbit-chip"
+                                        data-name={s.name}
+                                        data-level={ring.level}
+                                        data-desc={s.description ?? ''}
+                                    >
+                                        {s.logoData ? (
+                                            <svg
+                                                class="orbit-icon orbit-logo"
+                                                viewBox={s.logoData.viewBox}
+                                                aria-hidden="true"
+                                                set:html={s.logoData.body}
+                                            />
+                                        ) : s.image ? (
+                                            <img
+                                                class="orbit-icon orbit-logo"
+                                                src={`/${s.image}`}
+                                                alt=""
+                                                width="22"
+                                                height="22"
+                                                loading="lazy"
+                                            />
+                                        ) : s.iconData ? (
+                                            <svg
+                                                class="orbit-icon"
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                                style={`--ic:#${s.iconData.hex}`}
+                                            >
+                                                <path d={s.iconData.path} />
+                                            </svg>
+                                        ) : (
+                                            <span
+                                                class="orbit-mono"
+                                                aria-hidden="true"
+                                            >
+                                                {s.mono}
+                                            </span>
+                                        )}
+                                        <span class="orbit-name">{s.name}</span>
+                                        {s.description && (
+                                            <span class="orbit-desc">
+                                                {s.description}
+                                            </span>
+                                        )}
+                                    </button>
+                                </li>
+                            ))}
+                        </ol>
+                    ))
+                }
+            </div>
+            <p class="orbit-caption" id="orbit-caption" aria-live="polite"></p>
+        </div>
+        {
+            skillDomains.length > 0 && (
+                <div class="skills-domains fade-up">
+                    <h3 class="skills-category-title">Domains</h3>
+                    <dl class="domains-list">
+                        {skillDomains.map((d) => (
+                            <div class="domain-row">
+                                <dt>{d.name}</dt>
+                                <dd>{d.description}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            )
+        }
+    </div>
+</section>

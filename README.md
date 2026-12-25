@@ -110,6 +110,7 @@ draft: false # true で非公開 (省略可)
 └── src/
     ├── assets/                  - ビルド時に最適化する画像 (アイコン, 記事の画像)
     ├── components/
+    │   ├── home/                - トップページの各セクション (所属, 技能, 制作物, 活動記録)
     │   ├── BackLink.astro       - 戻るリンク
     │   ├── Footer.astro         - フッター
     │   ├── IconLink.astro       - アイコン付きリンク
@@ -136,7 +137,8 @@ draft: false # true で非公開 (省略可)
     │   └── univ-extensions/
     │       └── index.astro      - 拡張機能一覧ページ
     ├── scripts/
-    │   └── common.js            - クライアントスクリプト (テーマ切替, フィルター等)
+    │   ├── common.js            - 共通の処理と定数 (テーマ, タグの色, アイコン等)
+    │   └── home/                - トップページのスクリプト (モーダル, フィルター, 軌道図等)
     ├── styles/
     │   ├── global.css           - 共通スタイル
     │   ├── blog.css             - ブログ専用スタイル
