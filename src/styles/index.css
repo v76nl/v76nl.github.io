@@ -15,7 +15,7 @@
 }
 
 .hero-name {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-size: clamp(2.8rem, 8vw, 5.5rem);
     font-weight: 900;
     line-height: 1.1;
@@ -151,7 +151,7 @@
 }
 
 .org-name {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-size: var(--fs-lg);
     font-weight: 700;
     margin-bottom: 7px;

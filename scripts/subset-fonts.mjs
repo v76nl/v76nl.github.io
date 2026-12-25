@@ -32,9 +32,9 @@ const FAMILIES = [
         weights: [400, 500, 700],
     },
     {
-        family: 'Noto Serif JP',
-        pkg: 'noto-serif-jp',
-        weights: [400, 700, 900],
+        family: 'Zen Old Mincho',
+        pkg: 'zen-old-mincho',
+        weights: [700, 900],
     },
 ];
 

@@ -62,7 +62,7 @@ export const GET: APIRoute = async ({ site }) => {
                                 type: 'h1',
                                 props: {
                                     style: {
-                                        fontFamily: 'Noto Serif JP',
+                                        fontFamily: 'Zen Old Mincho',
                                         fontSize: '68px',
                                         fontWeight: '900',
                                         margin: 0,

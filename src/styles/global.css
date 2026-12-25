@@ -2,6 +2,8 @@
    --hue-* を変えるだけで全体の配色が変わる
    JS の THEMES オブジェクトから動的に変更可 */
 :root {
+    --font-mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+
     /* --- テーマ Hue 値 (JSから setProperty で上書き可) --- */
     --hue-bg: 222; /* 背景のベース色相 */
     --hue-primary: 194; /* メインアクセント: 水色 */
@@ -196,7 +198,7 @@ a {
 }
 
 .section-title {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-size: clamp(1.7rem, 4vw, 2.4rem);
     font-weight: 700;
     position: relative;
@@ -395,7 +397,7 @@ a {
     letter-spacing: 0.06em;
 }
 .work-title {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-size: var(--fs-lg);
     font-weight: 700;
     margin-bottom: 10px;
@@ -732,7 +734,7 @@ a {
 }
 
 .modal-title {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-size: var(--fs-xl);
     font-weight: 700;
     word-break: auto-phrase;
@@ -778,7 +780,7 @@ a {
     font-weight: 700;
     font-size: var(--fs-base);
     margin-bottom: 4px;
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
 }
 
 .modal-project-role {

@@ -42,7 +42,7 @@
 }
 
 .qr-page-title {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-size: var(--fs-2xl);
     font-weight: 700;
     margin: 0 0 4px;
@@ -147,7 +147,7 @@
 }
 
 .qr-card-name {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-weight: 700;
     font-size: var(--fs-lg);
     color: #111827;
@@ -242,7 +242,7 @@
 }
 
 .qr-modal-title {
-    font-family: 'Noto Serif JP', serif;
+    font-family: var(--font-mincho);
     font-weight: 700;
     font-size: var(--fs-xl);
     color: #111827;

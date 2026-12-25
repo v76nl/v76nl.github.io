@@ -71,10 +71,10 @@ function loadFonts(): Font[] {
             style: 'normal',
         },
         {
-            name: 'Noto Serif JP',
+            name: 'Zen Old Mincho',
             data: readFont(
-                'noto-serif-jp',
-                'noto-serif-jp-japanese-900-normal.woff'
+                'zen-old-mincho',
+                'zen-old-mincho-japanese-900-normal.woff'
             ),
             weight: 900,
             style: 'normal',
@@ -87,7 +87,7 @@ let titleFont: any;
 // 幅の計測に使う。fontkit は woff だと参照のたびに圧縮を展開し直して遅いため、一度で展開される woff2 を渡す
 const getTitleFont = () =>
     (titleFont ??= fontkit.create(
-        readFont('noto-serif-jp', 'noto-serif-jp-japanese-900-normal.woff2')
+        readFont('zen-old-mincho', 'zen-old-mincho-japanese-900-normal.woff2')
     ));
 
 let avatarCache: string | undefined;
@@ -328,7 +328,7 @@ export function blogOgTree({ title, date, tags, author, site }: BlogOgInput) {
                 'div',
                 {
                     flexDirection: 'column',
-                    fontFamily: 'Noto Serif JP',
+                    fontFamily: 'Zen Old Mincho',
                     fontWeight: 900,
                     fontSize: size,
                     lineHeight: 1.38,
