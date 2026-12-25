@@ -65,12 +65,10 @@ const STATUS_LABEL = {
                 {
                     extensions.map((ext, i) => {
                         const status = ext.status ?? 'active';
-                        const delay = Math.min(i * 80, 400);
 
                         return (
                             <article
                                 class="work-card fade-up"
-                                style={`transition-delay:${delay}ms`}
                                 aria-label={ext.title}
                             >
                                 <div class="work-body">

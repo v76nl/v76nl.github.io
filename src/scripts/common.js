@@ -110,21 +110,41 @@ export const ICONS = {
     external: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
 };
 
+const ENTER_DURATION = 500;
+const ENTER_STAGGER = 70;
+const ENTER_MAX_DELAY = 420;
+
+/**
+ * .fade-up の要素を、画面に入ったときに出現させる
+ * 同時に入った要素だけを並び順にずらす。ホバー用の transition と競合しないよう、Web Animations で動かす
+ */
 export function observeElements() {
-    const targets = document.querySelectorAll('.fade-up:not(.visible)');
-    if (!targets.length) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const observer = new IntersectionObserver(
         (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
+            entries
+                .filter((entry) => entry.isIntersecting)
+                .forEach(({ target }, i) => {
+                    observer.unobserve(target);
+                    target.classList.add('visible');
+                    if (calm.matches) return;
+                    target.animate(
+                        [
+                            { opacity: 0, transform: 'translateY(28px)' },
+                            { opacity: 1, transform: 'translateY(0)' },
+                        ],
+                        {
+                            duration: ENTER_DURATION,
+                            delay: Math.min(i * ENTER_STAGGER, ENTER_MAX_DELAY),
+                            easing: 'ease-out',
+                            fill: 'backwards',
+                        }
+                    );
+                });
         },
         { threshold: 0.08 }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
 }

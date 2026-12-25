@@ -12,13 +12,9 @@ const isExternalUrl = (url) => /^(https?:)?\/\//.test(url);
             {
                 activities.map((act, i) => {
                     const isExternal = act.url && isExternalUrl(act.url);
-                    const delay = Math.min(i * 75, 400);
 
                     return (
-                        <div
-                            class="activity-card fade-up"
-                            style={`transition-delay:${delay}ms`}
-                        >
+                        <div class="activity-card fade-up">
                             <div class="activity-header">
                                 {act.date && (
                                     <time

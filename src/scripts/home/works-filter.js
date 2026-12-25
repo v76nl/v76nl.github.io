@@ -1,5 +1,4 @@
 // 制作物のタグフィルター
-import { observeElements } from '../common.js';
 
 const filterBar = document.getElementById('filter-bar');
 if (filterBar) {
@@ -18,6 +17,5 @@ if (filterBar) {
             const show = selected === 'all' || cardTags.includes(selected);
             card.classList.toggle('hidden', !show);
         });
-        setTimeout(observeElements, 50);
     });
 }

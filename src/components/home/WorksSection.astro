@@ -72,14 +72,12 @@ works.forEach((w, i) => {
             {
                 works.map((work, i) => {
                     const tagList = work.tags.join(',');
-                    const delay = Math.min(i * 80, 400);
 
                     return (
                         <article
                             class="work-card fade-up"
                             data-has-detail={worksDetail[i] ? '' : undefined}
                             data-tags={tagList}
-                            style={`transition-delay:${delay}ms`}
                             aria-label={work.title}
                         >
                             {work.thumbnail ? (

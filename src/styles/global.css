@@ -300,7 +300,6 @@ a {
     overflow: hidden;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    transition: opacity 0.25s ease;
     display: flex;
     flex-direction: column;
 }
@@ -318,7 +317,6 @@ a {
 }
 .work-card[data-has-detail] {
     transition:
-        opacity 0.25s ease,
         border-color var(--transition),
         box-shadow var(--transition);
 }
@@ -959,18 +957,17 @@ button.modal-btn {
     }
 }
 
-/* スクロール駆動フェードイン */
+/* スクロール駆動フェードイン (動きは common.js の observeElements) */
 .fade-up {
     opacity: 0;
-    transform: translateY(28px);
-    transition:
-        opacity 0.65s ease,
-        transform 0.65s ease;
 }
 .fade-up.visible {
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .fade-up {
+        opacity: 1;
+    }
 }
 
 /* Responsive */
