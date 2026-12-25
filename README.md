@@ -54,7 +54,7 @@ title: 'タイトル'
 description: '概要 (省略可)'
 date: 2026-11-05
 tags: ['タグ'] # 省略可
-draft: false # true で非公開 (省略可)
+draft: false # true で非公開。開発サーバーでだけ見られる (省略可)
 ---
 ```
 

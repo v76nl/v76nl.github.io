@@ -1,8 +1,11 @@
 import { getCollection } from 'astro:content';
 
-/** 公開済みの記事を新しい順で返す */
+/** 公開済みの記事を新しい順で返す。開発サーバーでは下書きも含める */
 export async function getPublishedPosts() {
-    const posts = await getCollection('blog', ({ data }) => !data.draft);
+    const posts = await getCollection(
+        'blog',
+        ({ data }) => import.meta.env.DEV || !data.draft
+    );
     return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
