@@ -2,32 +2,34 @@
 import QRCode from 'qrcode';
 import BackLink from '../../components/BackLink.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getPortfolioData, ICONS } from '../../utils/data.js';
+import { getPortfolioData } from '../../utils/data.js';
+import { ICONS } from '../../scripts/common.js';
 import '../../styles/qr.css';
 
-const portfolioData = getPortfolioData();
-const profile = portfolioData.profile || {};
+const { profile } = getPortfolioData();
+// プロフィールURLの末尾 (ユーザー名)
+const handle = (url) => new URL(url).pathname.slice(1);
 
 const rawItems = [
     {
         id: 'x',
         label: '',
-        name: '(@ln67v)',
-        url: profile.x || 'https://x.com/ln67v',
+        name: `(@${handle(profile.x)})`,
+        url: profile.x,
         icon: ICONS.x,
     },
     {
         id: 'portfolio',
         label: 'Portfolio',
-        name: `${profile.name || 'wash'} Portfolio`,
-        url: 'https://v76nl.github.io',
+        name: `${profile.name} Portfolio`,
+        url: Astro.site.origin,
         icon: ICONS.external,
     },
     {
         id: 'github',
         label: '',
-        name: 'GitHub (@v76nl)',
-        url: profile.github || 'https://github.com/v76nl',
+        name: `GitHub (@${handle(profile.github)})`,
+        url: profile.github,
         icon: ICONS.github,
     },
 ];
@@ -52,7 +54,7 @@ const qrItems = await Promise.all(
 );
 ---
 
-<Layout title={`QR Code | ${profile.name || 'wash'}`}>
+<Layout title={`QR Code | ${profile.name}`}>
     <div class="qr-page-container">
         <!-- ヘッダー -->
         <header class="qr-header">
@@ -63,8 +65,8 @@ const qrItems = await Promise.all(
             <!-- タイトル -->
             <div class="qr-title-wrapper">
                 <img
-                    src={profile.avatar || 'https://github.com/v76nl.png'}
-                    alt={profile.name || 'wash'}
+                    src={profile.avatar}
+                    alt={profile.name}
                     class="qr-profile-avatar"
                 />
                 <h1 class="qr-page-title">QRコード</h1>

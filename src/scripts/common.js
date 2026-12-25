@@ -61,12 +61,14 @@ export function escHtml(str) {
 
 export const FEATURED_TAG = 'オススメ';
 
+// global.css の .tag[data-color] と og.ts の TAG_COLORS の数に合わせる
+const TAG_COLOR_COUNT = 5;
 const tagColorMap = {};
 let tagColorCounter = 0;
 export function getTagColor(tag) {
     if (tag === FEATURED_TAG) return 'featured';
     if (!(tag in tagColorMap)) {
-        tagColorMap[tag] = tagColorCounter % 5;
+        tagColorMap[tag] = tagColorCounter % TAG_COLOR_COUNT;
         tagColorCounter++;
     }
     return tagColorMap[tag];

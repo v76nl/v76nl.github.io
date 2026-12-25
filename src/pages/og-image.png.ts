@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
-import { renderPng } from '../utils/og';
+import { getPortfolioData } from '../utils/data.js';
+import { pngResponse } from '../utils/og';
 
-export const GET: APIRoute = async () => {
-    const png = await renderPng({
+export const GET: APIRoute = async ({ site }) => {
+    const { profile } = getPortfolioData();
+    return pngResponse({
         type: 'div',
         props: {
             style: {
@@ -40,7 +42,7 @@ export const GET: APIRoute = async () => {
                                         letterSpacing: '0.15em',
                                         color: '#0284c7',
                                     },
-                                    children: 'v76nl.github.io',
+                                    children: site?.host ?? '',
                                 },
                             },
                         ],
@@ -67,7 +69,7 @@ export const GET: APIRoute = async () => {
                                         lineHeight: 1.2,
                                         color: '#0f172a',
                                     },
-                                    children: 'wash Portfolio',
+                                    children: `${profile.name} Portfolio`,
                                 },
                             },
                             {
@@ -115,13 +117,6 @@ export const GET: APIRoute = async () => {
                     },
                 },
             ],
-        },
-    });
-
-    return new Response(new Uint8Array(png), {
-        headers: {
-            'Content-Type': 'image/png',
-            'Cache-Control': 'public, max-age=31536000, immutable',
         },
     });
 };
