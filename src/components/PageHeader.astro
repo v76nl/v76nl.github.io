@@ -1,0 +1,20 @@
+---
+// 下層ページの上部に固定するヘッダー。戻るリンクの文字は slot で渡す。
+import BackLink from './BackLink.astro';
+
+interface Props {
+    title: string;
+    backHref: string;
+    backLabel: string;
+}
+
+const { title, backHref, backLabel } = Astro.props;
+---
+
+<header class="page-header" role="banner">
+    <div class="page-header-inner">
+        <BackLink href={backHref} aria-label={backLabel}><slot /></BackLink>
+        <span class="page-header-sep" aria-hidden="true">/</span>
+        <span class="page-header-title">{title}</span>
+    </div>
+</header>

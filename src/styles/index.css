@@ -14,17 +14,6 @@
     z-index: 1;
 }
 
-.hero-label {
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: 18px;
-    opacity: 0;
-    animation: fade-up 0.8s 0.15s forwards;
-}
-
 .hero-name {
     font-family: 'Noto Serif JP', serif;
     font-size: clamp(2.8rem, 8vw, 5.5rem);
@@ -79,7 +68,8 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     opacity: 1;
-    animation: fade-in 1s 1.5s forwards;
+    /* 終了後に JS から opacity を変えられるよう、forwards は使わない */
+    animation: fade-in 1s 1.5s backwards;
     transition: opacity 0.3s ease;
     pointer-events: auto;
 }

@@ -1,0 +1,20 @@
+---
+// アイコン付きのリンク。既定では新しいタブで開く。
+import { ICONS } from '../scripts/common.js';
+
+interface Props {
+    href: string;
+    icon: keyof typeof ICONS;
+    class: string;
+    'aria-label'?: string;
+    newTab?: boolean;
+}
+
+const { href, icon, newTab = true, ...attrs } = Astro.props;
+const target = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a href={href} {...target} {...attrs}>
+    <Fragment set:html={ICONS[icon]} />
+    <slot />
+</a>

@@ -14,5 +14,5 @@ Originally derived from the `works.jsonc` comments.
 - `url` : デモURL (省略可)
 - `github` : GitHubリポジトリURL (省略可)
 - `detailUrl` : 詳細ページURL (省略可、指定すると「詳しく見る」ボタンが表示される)
-- `thumbnail` : サムネイル画像URL (省略可、SHOW_THUMBNAILSフラグで制御)
+- `thumbnail` : サムネイル画像URL (省略可)
 - `date` : 制作年月

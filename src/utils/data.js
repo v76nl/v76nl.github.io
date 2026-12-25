@@ -2,13 +2,6 @@ import fs from 'fs';
 import path from 'path';
 import yaml from 'js-yaml';
 
-export {
-    ICONS,
-    FEATURED_TAG,
-    getTagColor,
-    getTextBlocks,
-} from '../scripts/common.js';
-
 function loadYamlData(filename) {
     const filePath = path.resolve(process.cwd(), `src/data/${filename}`);
     if (!fs.existsSync(filePath)) return {};
@@ -33,11 +26,6 @@ export function getPortfolioData() {
 }
 
 export function getUnivExtensionsData() {
-    const filePath = path.resolve(
-        process.cwd(),
-        'src/data/univ-extensions.yaml'
-    );
-    if (!fs.existsSync(filePath)) return { extensions: [] };
-    const fileContents = fs.readFileSync(filePath, 'utf8');
-    return yaml.load(fileContents);
+    const { extensions } = loadYamlData('univ-extensions.yaml');
+    return { extensions: extensions || [] };
 }

@@ -2,8 +2,9 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import { getPublishedPosts, formatDate } from '../../../utils/blog.js';
-import { getPortfolioData, getTagColor } from '../../../utils/data.js';
-import { blogOgTree, renderPng } from '../../../utils/og';
+import { getPortfolioData } from '../../../utils/data.js';
+import { getTagColor } from '../../../scripts/common.js';
+import { blogOgTree, pngResponse } from '../../../utils/og';
 
 export const getStaticPaths = (async () => {
     const posts = await getPublishedPosts();
@@ -15,8 +16,8 @@ export const getStaticPaths = (async () => {
 
 export const GET: APIRoute = async ({ props, site }) => {
     const { post } = props as { post: CollectionEntry<'blog'> };
-    const profile = getPortfolioData().profile || {};
-    const png = await renderPng(
+    const profile = getPortfolioData().profile;
+    return pngResponse(
         blogOgTree({
             title: post.data.title,
             date: formatDate(post.data.date),
@@ -29,7 +30,4 @@ export const GET: APIRoute = async ({ props, site }) => {
             site: site?.host ?? '',
         })
     );
-    return new Response(new Uint8Array(png), {
-        headers: { 'Content-Type': 'image/png' },
-    });
 };

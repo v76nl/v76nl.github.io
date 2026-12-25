@@ -1,0 +1,64 @@
+---
+const { activities } = Astro.props;
+const isExternalUrl = (url) => /^(https?:)?\/\//.test(url);
+---
+
+<section id="activities" class="section" aria-label="活動記録">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2 class="section-title">活動記録</h2>
+        </div>
+        <div class="activities-list">
+            {
+                activities.map((act, i) => {
+                    const isExternal = act.url && isExternalUrl(act.url);
+
+                    return (
+                        <div class="activity-card fade-up">
+                            <div class="activity-header">
+                                {act.date && (
+                                    <time
+                                        class="activity-date"
+                                        datetime={act.date}
+                                    >
+                                        {act.date}
+                                    </time>
+                                )}
+                                <h3 class="activity-title">
+                                    {act.url ? (
+                                        <a
+                                            href={act.url}
+                                            target={
+                                                isExternal
+                                                    ? '_blank'
+                                                    : undefined
+                                            }
+                                            rel={
+                                                isExternal
+                                                    ? 'noopener noreferrer'
+                                                    : undefined
+                                            }
+                                            class="activity-link"
+                                            data-external={
+                                                isExternal ? '' : undefined
+                                            }
+                                        >
+                                            {act.title}
+                                        </a>
+                                    ) : (
+                                        act.title
+                                    )}
+                                </h3>
+                            </div>
+                            {act.description && (
+                                <p class="activity-description">
+                                    {act.description}
+                                </p>
+                            )}
+                        </div>
+                    );
+                })
+            }
+        </div>
+    </div>
+</section>

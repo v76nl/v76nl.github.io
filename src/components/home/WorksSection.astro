@@ -1,0 +1,183 @@
+---
+import IconLink from '../IconLink.astro';
+import TagList from '../TagList.astro';
+import { FEATURED_TAG, getTagColor } from '../../scripts/common.js';
+
+// オススメ作品を先頭にし(同順位は元の並びを保つ)、各作品のタグもオススメを先頭にする
+const isFeatured = (w) => (w.tags ?? []).includes(FEATURED_TAG);
+const works = Astro.props.works
+    .map((w) => ({
+        ...w,
+        tags: [...(w.tags ?? [])].sort(
+            (a, b) => (b === FEATURED_TAG) - (a === FEATURED_TAG)
+        ),
+    }))
+    .sort((a, b) => isFeatured(b) - isFeatured(a));
+
+const tagCounts = {};
+works.forEach((w) => {
+    w.tags.forEach((tag) => {
+        getTagColor(tag);
+        tagCounts[tag] = (tagCounts[tag] ?? 0) + 1;
+    });
+});
+const allTags = Object.keys(tagCounts);
+
+// 制作物の詳細モーダル用データ (detail を持つ作品のみ。キーは works の添字)
+const worksDetail = {};
+works.forEach((w, i) => {
+    if (!w.detail?.text) return;
+    worksDetail[i] = {
+        title: w.title,
+        text: w.detail.text,
+        images: (w.detail.images?.length
+            ? w.detail.images
+            : w.thumbnail
+              ? [w.thumbnail]
+              : []
+        ).map((src) => `/${src}`),
+        tags: w.tags.map((name) => ({
+            name,
+            color: getTagColor(name),
+        })),
+        url: w.url ?? '',
+        github: w.github ?? '',
+    };
+});
+---
+
+<section id="works" class="section" aria-label="制作物">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2 class="section-title">制作物</h2>
+        </div>
+        <div
+            class="filter-bar"
+            id="filter-bar"
+            role="toolbar"
+            aria-label="タグフィルター"
+        >
+            <button class="filter-btn active" data-tag="all">
+                すべて <span class="filter-count">{works.length}</span>
+            </button>
+            {
+                allTags.map((tag) => (
+                    <button class="filter-btn" data-tag={tag}>
+                        {tag} <span class="filter-count">{tagCounts[tag]}</span>
+                    </button>
+                ))
+            }
+        </div>
+        <div class="works-grid">
+            {
+                works.map((work, i) => {
+                    const tagList = work.tags.join(',');
+
+                    return (
+                        <article
+                            class="work-card fade-up"
+                            data-has-detail={worksDetail[i] ? '' : undefined}
+                            data-tags={tagList}
+                            aria-label={work.title}
+                        >
+                            {work.thumbnail ? (
+                                <div class="work-thumbnail">
+                                    <img
+                                        src={`/${work.thumbnail}`}
+                                        alt={work.title}
+                                        loading="lazy"
+                                    />
+                                </div>
+                            ) : (
+                                <div
+                                    class="work-thumbnail-placeholder"
+                                    aria-hidden="true"
+                                >
+                                    ◈
+                                </div>
+                            )}
+
+                            {worksDetail[i] && (
+                                <span
+                                    class="work-detail-badge"
+                                    aria-hidden="true"
+                                >
+                                    詳細
+                                </span>
+                            )}
+                            <div class="work-body">
+                                {work.date && (
+                                    <time
+                                        class="work-date"
+                                        datetime={work.date}
+                                    >
+                                        {work.date}
+                                    </time>
+                                )}
+                                <h3 class="work-title">
+                                    {worksDetail[i] ? (
+                                        <button
+                                            type="button"
+                                            class="work-detail-btn"
+                                            data-work-index={i}
+                                            aria-haspopup="dialog"
+                                        >
+                                            {work.title}
+                                        </button>
+                                    ) : (
+                                        work.title
+                                    )}
+                                </h3>
+                                <p class="work-description">
+                                    {work.description || ''}
+                                </p>
+                                <TagList
+                                    tags={work.tags}
+                                    class="work-tags"
+                                    aria-label="タグ"
+                                />
+                                <div class="work-links">
+                                    {work.detailUrl && (
+                                        <IconLink
+                                            href={work.detailUrl}
+                                            newTab={false}
+                                            icon="external"
+                                            class="work-link work-link--detail"
+                                            aria-label={`${work.title}の詳細を見る`}
+                                        >
+                                            詳しく見る
+                                        </IconLink>
+                                    )}
+                                    {work.url && (
+                                        <IconLink
+                                            href={work.url}
+                                            icon="external"
+                                            class="work-link"
+                                            aria-label={`${work.title}を開く`}
+                                        >
+                                            Webページ
+                                        </IconLink>
+                                    )}
+                                    {work.github && (
+                                        <IconLink
+                                            href={work.github}
+                                            icon="github"
+                                            class="work-link"
+                                            aria-label={`${work.title}のコード`}
+                                        >
+                                            GitHub
+                                        </IconLink>
+                                    )}
+                                </div>
+                            </div>
+                        </article>
+                    );
+                })
+            }
+        </div>
+    </div>
+</section>
+
+<script is:inline define:vars={{ worksDetail }}>
+    window.worksDetailData = worksDetail;
+</script>

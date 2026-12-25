@@ -20,8 +20,7 @@
         "prettier-plugin-astro": "^0.14.1",
         "sharp": "^0.35.5",
         "simple-icons": "^16.36.0",
-        "subset-font": "^2.9.0",
-        "svgo": "^4.1.0"
+        "subset-font": "^2.9.0"
     },
     "dependencies": {
         "@astrojs/markdown-satteri": "0.4.3",

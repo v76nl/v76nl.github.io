@@ -24,7 +24,7 @@ extensions:
           - 'UX改善'
           - 'UI'
           - 'manaba'
-      status: 'active'
+      status: 'merged'
 
     - title: 'Tab Renamer'
       description: 'タブのタイトルをコース名に自動変更します。垂直タブバーユーザーにオススメです。'
@@ -32,7 +32,7 @@ extensions:
       tags:
           - 'UI'
           - 'manaba'
-      status: 'active'
+      status: 'merged'
 
     - title: 'Form Refiner'
       description: 'デフォルトでは見にくい回答フォームを見やすくします。'
@@ -41,7 +41,7 @@ extensions:
           - 'UX改善'
           - 'UI'
           - 'manaba'
-      status: 'active'
+      status: 'merged'
 
     - title: 'Word Replacer'
       description: '特定の文字列を置換できるようになります。本名など機密情報を表示したくない場合に便利です。'
@@ -50,7 +50,7 @@ extensions:
           - 'UX改善'
           - 'プライバシー'
           - 'manaba'
-      status: 'active'
+      status: 'merged'
 
     - title: 'Book Info Copier'
       description: '中央大学の蔵書検索システム CHOIS (WebOPAC) において、書籍に関する情報をコピーするボタンを設置します。'

@@ -10,4 +10,4 @@ Originally derived from the `univ-crx.jsonc` comments.
 - `description` : 説明文
 - `github` : GitHubリポジトリURL
 - `tags` : タグ配列
-- `status` : "active" | "archived" | "wip"
+- `status` : "active" | "merged" | "archived" | "wip"

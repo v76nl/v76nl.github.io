@@ -227,13 +227,6 @@ a {
     transform: scaleX(1);
 }
 
-.section-subtitle {
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
-    max-width: 560px;
-    margin-top: 4px;
-}
-
 /* Filter bar */
 .filter-bar {
     display: flex;
@@ -307,7 +300,6 @@ a {
     overflow: hidden;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    transition: opacity 0.25s ease;
     display: flex;
     flex-direction: column;
 }
@@ -325,7 +317,6 @@ a {
 }
 .work-card[data-has-detail] {
     transition:
-        opacity 0.25s ease,
         border-color var(--transition),
         box-shadow var(--transition);
 }
@@ -362,7 +353,7 @@ a {
     z-index: 2;
 }
 
-/* サムネイル (SHOW_THUMBNAILS = true の場合のみ挿入される) */
+/* サムネイル */
 .work-thumbnail {
     width: 100%;
     aspect-ratio: 16/9;
@@ -579,6 +570,55 @@ a {
 
 .work-card.hidden {
     display: none;
+}
+
+/* 下層ページのヘッダー */
+.page-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    background: hsla(var(--hue-bg), 25%, 97%, 0.8);
+}
+.page-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 28px;
+    max-width: 920px;
+    margin: 0 auto;
+}
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--primary);
+}
+.back-link svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.page-header-sep {
+    color: var(--text-faint);
+    font-size: var(--fs-sm);
+}
+.page-header-title {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: 500;
 }
 
 /* Footer */
@@ -917,18 +957,17 @@ button.modal-btn {
     }
 }
 
-/* スクロール駆動フェードイン */
+/* スクロール駆動フェードイン (動きは common.js の observeElements) */
 .fade-up {
     opacity: 0;
-    transform: translateY(28px);
-    transition:
-        opacity 0.65s ease,
-        transform 0.65s ease;
 }
 .fade-up.visible {
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .fade-up {
+        opacity: 1;
+    }
 }
 
 /* Responsive */

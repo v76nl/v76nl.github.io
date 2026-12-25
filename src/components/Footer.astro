@@ -1,0 +1,36 @@
+---
+import IconLink from './IconLink.astro';
+import { ICONS } from '../scripts/common.js';
+
+interface Props {
+    name: string;
+    links?: { href?: string; icon: keyof typeof ICONS; label: string }[];
+}
+
+const { name, links = [] } = Astro.props;
+---
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <p class="footer-copy">
+            {`© ${new Date().getFullYear()} ${name}`}
+        </p>
+        {
+            links.length > 0 && (
+                <div class="footer-links">
+                    {links.map(
+                        ({ href, icon, label }) =>
+                            href && (
+                                <IconLink
+                                    href={href}
+                                    icon={icon}
+                                    class="footer-link"
+                                    aria-label={label}
+                                />
+                            )
+                    )}
+                </div>
+            )
+        }
+    </div>
+</footer>

@@ -1,32 +1,35 @@
 ---
 import QRCode from 'qrcode';
+import BackLink from '../../components/BackLink.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getPortfolioData, ICONS } from '../../utils/data.js';
+import { getPortfolioData } from '../../utils/data.js';
+import { ICONS } from '../../scripts/common.js';
 import '../../styles/qr.css';
 
-const portfolioData = getPortfolioData();
-const profile = portfolioData.profile || {};
+const { profile } = getPortfolioData();
+// プロフィールURLの末尾 (ユーザー名)
+const handle = (url) => new URL(url).pathname.slice(1);
 
 const rawItems = [
     {
         id: 'x',
         label: '',
-        name: '(@ln67v)',
-        url: profile.x || 'https://x.com/ln67v',
+        name: `(@${handle(profile.x)})`,
+        url: profile.x,
         icon: ICONS.x,
     },
     {
         id: 'portfolio',
         label: 'Portfolio',
-        name: `${profile.name || 'wash'} Portfolio`,
-        url: 'https://v76nl.github.io',
+        name: `${profile.name} Portfolio`,
+        url: Astro.site.origin,
         icon: ICONS.external,
     },
     {
         id: 'github',
         label: '',
-        name: 'GitHub (@v76nl)',
-        url: profile.github || 'https://github.com/v76nl',
+        name: `GitHub (@${handle(profile.github)})`,
+        url: profile.github,
         icon: ICONS.github,
     },
 ];
@@ -36,7 +39,8 @@ const qrItems = await Promise.all(
     rawItems.map(async (item) => {
         const svgString = await QRCode.toString(item.url, {
             type: 'svg',
-            margin: 1,
+            // 規格で必要な余白 (4マス)。足りないと読み取りに失敗しやすい
+            margin: 4,
             width: 300,
             color: {
                 dark: '#000000',
@@ -51,28 +55,19 @@ const qrItems = await Promise.all(
 );
 ---
 
-<Layout title={`QR Code | ${profile.name || 'wash'}`}>
+<Layout title={`QR Code | ${profile.name}`}>
     <div class="qr-page-container">
         <!-- ヘッダー -->
         <header class="qr-header">
-            <a href="/" class="back-link" aria-label="ポートフォリオに戻る">
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"
-                >
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                戻る
-            </a>
+            <BackLink href="/" aria-label="ポートフォリオに戻る">戻る</BackLink>
         </header>
 
         <main id="main-content">
             <!-- タイトル -->
             <div class="qr-title-wrapper">
                 <img
-                    src={profile.avatar || 'https://github.com/v76nl.png'}
-                    alt={profile.name || 'wash'}
+                    src={profile.avatar}
+                    alt={profile.name}
                     class="qr-profile-avatar"
                 />
                 <h1 class="qr-page-title">QRコード</h1>
@@ -151,9 +146,6 @@ const qrItems = await Promise.all(
     </div>
 
     <script>
-        import { ACTIVE_THEME, applyTheme } from '../../scripts/common.js';
-        applyTheme(ACTIVE_THEME);
-
         const tabBtns = document.querySelectorAll('.qr-tab-btn');
         const qrCards = document.querySelectorAll('.qr-card');
         const modal = document.getElementById('qr-modal');

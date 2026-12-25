@@ -1,22 +1,24 @@
 // OGP 画像 (1200x630) を Satori + resvg で生成する共通処理
-// 配色は src/styles/global.css の pastel テーマに合わせている
+// 配色はサイトのテーマ (src/scripts/common.js の ACTIVE_THEME) に合わせる
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import * as fontkit from 'fontkit';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ACTIVE_THEME, THEMES } from '../scripts/common.js';
 import { phrases, type Phrase } from './phrases';
 
-export const OG_WIDTH = 1200;
-export const OG_HEIGHT = 630;
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
 
+const theme = THEMES[ACTIVE_THEME];
 const HUE = {
-    bg: 222,
-    primary: 194,
-    pink: 338,
-    yellow: 50,
-    lavender: 268,
-    mint: 162,
+    bg: theme['--hue-bg'],
+    primary: theme['--hue-primary'],
+    pink: theme['--hue-pink'],
+    yellow: theme['--hue-yellow'],
+    lavender: theme['--hue-lavender'],
+    mint: theme['--hue-mint'],
 };
 const hsl = (h: number, s: number, l: number, a = 1) =>
     `hsla(${h}, ${s}%, ${l}%, ${a})`;
@@ -48,7 +50,7 @@ type Font = {
     style: 'normal';
 };
 let fontsCache: Font[] | undefined;
-export function loadFonts(): Font[] {
+function loadFonts(): Font[] {
     fontsCache ??= [
         {
             name: 'Zen Kaku Gothic New',
@@ -82,9 +84,10 @@ export function loadFonts(): Font[] {
 }
 
 let titleFont: any;
+// 幅の計測に使う。fontkit は woff だと参照のたびに圧縮を展開し直して遅いため、一度で展開される woff2 を渡す
 const getTitleFont = () =>
     (titleFont ??= fontkit.create(
-        loadFonts().find((f) => f.name === 'Noto Serif JP')!.data
+        readFont('noto-serif-jp', 'noto-serif-jp-japanese-900-normal.woff2')
     ));
 
 let avatarCache: string | undefined;
@@ -94,15 +97,26 @@ const avatarDataUri = () =>
         .toString('base64')}`);
 
 /** Satori の要素ツリーを PNG にする */
-export async function renderPng(tree: unknown): Promise<Buffer> {
+async function renderPng(tree: unknown): Promise<Buffer> {
     const svg = await satori(tree as any, {
         width: OG_WIDTH,
         height: OG_HEIGHT,
         fonts: loadFonts(),
     });
-    return new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } })
+    return new Resvg(svg, {
+        fitTo: { mode: 'width', value: OG_WIDTH },
+        // 文字は Satori がパスに変換済みなので、システムフォントの読み込みを省く
+        font: { loadSystemFonts: false },
+    })
         .render()
         .asPng();
+}
+
+/** Satori の要素ツリーを PNG のレスポンスにする */
+export async function pngResponse(tree: unknown): Promise<Response> {
+    return new Response(new Uint8Array(await renderPng(tree)), {
+        headers: { 'Content-Type': 'image/png' },
+    });
 }
 
 // ---- 要素ツリーを組み立てる小さなヘルパー ----

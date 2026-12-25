@@ -1,0 +1,60 @@
+---
+import IconLink from '../IconLink.astro';
+
+const { organizations } = Astro.props;
+---
+
+<section id="organizations" class="section" aria-label="所属組織">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2 class="section-title">所属</h2>
+        </div>
+        <div class="org-grid">
+            {
+                organizations.map((org, i) => {
+                    const hasModal = !!org.projects && org.projects.length > 0;
+                    const modalAttr = hasModal ? { 'data-org-index': i } : {};
+                    const modalClass = hasModal ? 'org-card-modal' : '';
+                    const cardRole = hasModal
+                        ? { role: 'button', tabindex: 0 }
+                        : {};
+
+                    return (
+                        <div
+                            class={`org-card fade-up ${modalClass}`}
+                            {...cardRole}
+                            {...modalAttr}
+                        >
+                            <div class="org-name">{org.name}</div>
+                            {(org.role || org.period || org.url) && (
+                                <div class="org-card-footer">
+                                    {org.role && (
+                                        <div class="org-role">{org.role}</div>
+                                    )}
+                                    {org.period && (
+                                        <div class="org-period">
+                                            {org.period}
+                                        </div>
+                                    )}
+                                    {org.url && (
+                                        <IconLink
+                                            href={org.url}
+                                            icon="external"
+                                            class="modal-btn org-url-btn"
+                                        >
+                                            公式HP
+                                        </IconLink>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })
+            }
+        </div>
+    </div>
+</section>
+
+<script is:inline define:vars={{ organizations }}>
+    window.organizationsData = organizations;
+</script>

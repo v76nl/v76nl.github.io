@@ -11,7 +11,7 @@ works:
       github: ''
       thumbnail: 'assets/chuinfo.webp'
       detail:
-          text: '中央大学の学生のための統合アプリ。時間割や課題を確認できます。私が初めてAndroidアプリ開発とKotlinに触れたプロジェクトです。サークル「GDGoC Chuo」で活動し、現在も運用しています。'
+          text: '中央大学の学生のための統合アプリ。時間割や課題を確認できます。サークル「GDGoC Chuo」のチームで開発し、現在も運用しています。私は開発メンバーとして、時間割画面のレイアウトと配色の見直しや、ログイン情報を暗号化して保存する処理を担当しました。初めてAndroidアプリ開発とKotlinに触れたプロジェクトでもあります。'
       date: '2025 – 現在'
 
     - title: 'University Custom Chrome Extensions'
@@ -19,21 +19,11 @@ works:
       tags:
           - 'Web'
           - '大学'
-          - 'オススメ'
       url: ''
-      github: 'https://github.com/v76nl?tab=repositories&q=manaba'
+      github: 'https://github.com/v76nl?tab=repositories&q=crx'
       detailUrl: './univ-extensions/'
       thumbnail: 'assets/univ_crx.webp'
       date: '2025 – 現在'
-
-    - title: 'ポートフォリオサイト'
-      description: '個人的な制作物管理用途を兼ねたポートフォリオサイトです。'
-      tags:
-          - 'Web'
-      url: 'https://v76nl.github.io'
-      github: 'https://github.com/v76nl/v76nl.github.io'
-      thumbnail: 'assets/portfolio.webp'
-      date: '2026'
 
     - title: 'ambigram-maker'
       description: '180度回転しても同じ単語として読める日本語アンビグラムの制作支援システムです。2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
@@ -41,6 +31,8 @@ works:
           - 'Web'
           - 'Python'
           - '大学'
+          - 'オススメ'
+      url: 'https://v76nl.github.io/ambigram-maker/'
       github: 'https://github.com/v76nl/ambigram-maker'
       thumbnail: 'assets/ambigram-maker.webp'
       detail:
@@ -52,6 +44,7 @@ works:
       tags:
           - 'Web'
           - 'チーム開発'
+          - 'オススメ'
       github: 'https://github.com/Devfest-Hackathon-2026/df-2026-t080'
       thumbnail: 'assets/intentrip.webp'
       detail:
@@ -66,6 +59,8 @@ works:
       url: 'https://v76nl.github.io/Xtrudy/'
       github: 'https://github.com/v76nl/Xtrudy'
       thumbnail: 'assets/xtrudy.webp'
+      detail:
+          text: '入力したテキストやSVGファイルを立体にし、土台やストラップリングを付けて、3Dプリント用のSTLファイルとして書き出せます。縦書きに対応し、長音符などの記号の回転や、右から左への列送りも行います。左右を反転すればハンコも作れます。文字と土台を別々のファイルに分けて書き出せるので、2色での印刷にも使えます。3Dの表示と形状の生成にはThree.jsを使っています。'
       date: '2026'
 
     - title: 'Chuo Scholarship'
@@ -77,6 +72,8 @@ works:
       url: 'https://v76nl.github.io/chuo-scholarship/'
       github: 'https://github.com/v76nl/chuo-scholarship'
       thumbnail: 'assets/scholarship.webp'
+      detail:
+          text: '2026年5月にGDGoC Chuoで開いた部内ハッカソンで制作しました。私は運営側だったため、空き時間に1人で開発し、その後も改善を続けています。大学が公開している民間団体・地方公共団体の奨学金の情報を自動で取得して整形し、GitHub Actionsでデータを更新しています。'
       date: '2026.05'
 
     - title: 'iTL 1F Map'
@@ -115,7 +112,7 @@ works:
       thumbnail: 'assets/file-toss.webp'
       date: '2026.09'
 
-    - title: 'teTheiL'
+    - title: 'teThieL'
       description: '2026年度の学園祭にて展示した、学部のキャラクター「イティエル」をモチーフにしたパズルゲームです。'
       tags:
           - 'Web'
@@ -126,7 +123,7 @@ works:
       date: '2026.10'
 
     - title: 'iThiel Chatbot'
-      description: '2026年度の学園祭にて展示した、学部のキャラクター「イティエル」をモチーフにしたチャットボットです。大きな反響を呼びました。'
+      description: '2026年度の学園祭にて展示した、学部のキャラクター「イティエル」をモチーフにしたチャットボットです。450回の会話で、計900件のメッセージが交わされました。'
       tags:
           - 'Web'
           - '大学'
@@ -134,5 +131,14 @@ works:
       github: 'https://github.com/ithiel-committee/chatbot'
       thumbnail: 'assets/ithiel-chatbot.webp'
       detail:
-          text: 'OSS「AITuberKit」をフォークして開発した、学部のキャラクター「イティエル」と会話できるチャットボットです。2026年の学園祭にて展示しました。会場やSNSで大きな反響を呼び、大変好評でした。中でもリアルタイムに学園祭の進行を説明する機能が、没入感を高めていたように感じています。'
+          text: 'OSS「AITuberKit」をフォークして開発した、学部のキャラクター「イティエル」と会話できるチャットボットです。2026年の学園祭にて展示しました。展示では450回の会話があり、計900件のメッセージが交わされました。私は、ノベルゲーム風の会話画面、音声に合わせて文字を表示する仕組み、現在の日時と学園祭の企画情報をもとに答える機能などを実装しました。中でもリアルタイムに学園祭の進行を説明する機能が、没入感を高めていたように感じています。'
       date: '2026.10'
+
+    - title: 'ポートフォリオサイト'
+      description: '個人的な制作物管理用途を兼ねたポートフォリオサイトです。'
+      tags:
+          - 'Web'
+      url: 'https://v76nl.github.io'
+      github: 'https://github.com/v76nl/v76nl.github.io'
+      thumbnail: 'assets/portfolio.webp'
+      date: '2026'
