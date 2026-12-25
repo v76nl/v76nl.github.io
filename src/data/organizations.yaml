@@ -4,6 +4,8 @@ organizations:
       url: 'https://www.chuo-u.ac.jp/academics/faculties/itl/'
       period: '2025 – 現在'
       projects:
+          - name: '2026年度冬季HCD研究発表会'
+            role: 'ポスター発表 (優秀ポスター賞)'
           - name: '2026年度オープンキャンパス'
             role: 'Webアプリ開発・講習'
 
@@ -41,9 +43,6 @@ organizations:
       role: 'ソフトウェア班 副班長'
       url: 'https://den-ken.org/'
       period: '2025 – 現在'
-      projects:
-          - name: 'ソフトウェア班'
-            role: '副班長'
 
     - name: 'C3'
       role: 'メンバー'

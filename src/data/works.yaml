@@ -1,5 +1,7 @@
 works:
     - title: 'Chuinfo (Android)'
+      lead: '時間割や課題を確認できる、中央大学の学生向けアプリ'
+      notes: ['Kotlin']
       description: '中央大学の学生のための統合アプリ。時間割や課題を確認できます。'
       tags:
           - 'Kotlin'
@@ -15,6 +17,8 @@ works:
       date: '2025 – 現在'
 
     - title: 'University Custom Chrome Extensions'
+      lead: '大学のWebサイトを使いやすくする拡張機能'
+      notes: ['JavaScript']
       description: '大学にまつわるさまざまなWebサイトをカスタマイズするChrome拡張機能を数多く制作しています。'
       tags:
           - 'Web'
@@ -26,6 +30,8 @@ works:
       date: '2025 – 現在'
 
     - title: 'ambigram-maker'
+      lead: '逆さにしても読める日本語の文字づくりを手伝うシステム'
+      notes: ['優秀ポスター賞', 'Python', 'React']
       description: '180度回転しても同じ単語として読める日本語アンビグラムの制作支援システムです。2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
       tags:
           - 'Web'
@@ -36,11 +42,13 @@ works:
       github: 'https://github.com/v76nl/ambigram-maker'
       thumbnail: 'assets/ambigram-maker.webp'
       detail:
-          text: 'アンビグラムとは、見る角度や方向を変えても文字として読めるタイポグラフィです。画数が多く構造が複雑な漢字での制作は難しく、支援ツールもほとんどありませんでした。そこで大学2年次の個人研究として、Python（FastAPI・OpenCV）とReactを用いた制作支援システムを開発しました。正立と180度回転の文字を重ねて線を滑らかに繋ぎながら微調整でき、ONNXモデルで逆さでも読めるかを評価できる仕組みを取り入れ、2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
+          text: 'アンビグラムとは、見る角度や方向を変えても文字として読めるタイポグラフィです。画数が多く構造が複雑な漢字での制作は難しく、支援ツールもほとんどありませんでした。そこで大学2年次の個人研究として、Python (FastAPI・OpenCV) とReactを用いた制作支援システムを開発しました。正立の文字と180度回転させた文字を重ね、線を滑らかにつなぎながら微調整できます。逆さでも読めるかをONNXモデルで評価する仕組みも取り入れました。このシステムは、2026年度冬季HCD研究発表会にて優秀ポスター賞を受賞しました。'
       date: '2026.11'
 
     - title: 'IntenTrip'
-      description: '行く時間と場所をずらして混雑を避ける旅行プランを作成するWebアプリです。DevFest GDGoC Japan Hackathon 2026にてチーム「いいおゼミ」で開発し、決勝（Demo Day）に進出しました。'
+      lead: '時間と場所をずらして、混雑を避ける旅行プランをつくるアプリ'
+      notes: ['ハッカソン決勝進出', '4人チームのリーダー']
+      description: '行く時間と場所をずらして混雑を避ける旅行プランを作成するWebアプリです。DevFest GDGoC Japan Hackathon 2026にてチーム「いいおゼミ」で開発し、決勝 (Demo Day) に進出しました。'
       tags:
           - 'Web'
           - 'チーム開発'
@@ -48,10 +56,12 @@ works:
       github: 'https://github.com/Devfest-Hackathon-2026/df-2026-t080'
       thumbnail: 'assets/intentrip.webp'
       detail:
-          text: 'ゼミの2年の同期4名で結成したチーム「いいおゼミ」のリーダーとして、DevFest GDGoC Japan Hackathon 2026 で開発し、関東予選を通過して決勝（Demo Day）に進出しました。リーダーとして企画の方向性や役割分担、スケジュールと品質基準の設計などチームマネジメントを担いました。実装面でも、選定理由の記録や振り返りカードなどのコア機能に加え、初見ユーザー視点での継続的なUI/UX改善、CI整備やセキュリティ・規約確認などを主導しました。'
+          text: 'ゼミの2年の同期4名でチーム「いいおゼミ」を結成し、DevFest GDGoC Japan Hackathon 2026でIntenTripを開発しました。関東予選を通過し、決勝 (Demo Day) に進出しました。私はリーダーとして、企画の方向性、役割分担、スケジュール、品質基準などを決めました。実装でも、選定理由の記録や振り返りカードなどのコア機能の開発、初めて使う人の視点に立った継続的なUI/UX改善、CIの整備、セキュリティや規約の確認などを主導しました。'
       date: '2026.11'
 
     - title: 'Xtrudy'
+      lead: '文字やSVGから、キーチェーンの3Dモデルをつくるアプリ'
+      notes: ['Three.js']
       description: 'テキストやSVGファイルをもとにキーチェーンの3Dモデルを誰でも簡単に作成できる3Dモデリングアプリです。STECH FES 2026や、学園祭 (2026) にてブース展示しました。'
       tags:
           - 'Web'
@@ -64,6 +74,7 @@ works:
       date: '2026'
 
     - title: 'Chuo Scholarship'
+      lead: '大学の奨学金情報を、探しやすくまとめたサイト'
       description: '大学公式で公開している奨学金に関する情報をわかりやすくまとめ、再掲するプロジェクトです。情報格差を解決したいという思いで制作しました。'
       tags:
           - 'Web'
@@ -77,6 +88,7 @@ works:
       date: '2026.05'
 
     - title: 'iTL 1F Map'
+      lead: 'キャンパス1階の地図を表示して、共有できるアプリ'
       description: 'iTL (中央大学国際情報学部 / 市ヶ谷田町キャンパス) の1階の地図を表示しシェアするWebアプリです。機能を最小限に抑えることで、直感的に使えるようにしました。'
       tags:
           - 'Web'
@@ -87,7 +99,8 @@ works:
       date: '2026.03'
 
     - title: 'Lined Paper Generator'
-      description: '罫線つきのメモ用紙を構築して印刷できるWebアプリです。'
+      lead: '罫線つきのメモ用紙をつくって印刷できるアプリ'
+      description: '罫線つきのメモ用紙を作成して印刷できるWebアプリです。'
       tags:
           - 'Web'
           - '大学'
@@ -97,6 +110,7 @@ works:
       date: '2026.06'
 
     - title: 'English Vocabulary Quiz'
+      lead: '英語の授業の単語テストに、グループで備えるためのアプリ'
       description: '大学の英語の授業で行われる単語テストの対策用Webアプリです。単語リストをGoogleスプレッドシートで管理することにより、グループメンバーで共同して単語リストを作成できるようにしました。'
       tags:
           - 'Web'
@@ -105,6 +119,8 @@ works:
       date: '2026.06'
 
     - title: 'file-toss'
+      lead: 'デバイス間でファイルを送受信するソフト'
+      notes: ['Kotlin']
       description: 'デバイス間でファイルを送受信するソフトウェア。WindowsとLinux間での利用を想定して作成しました。'
       tags:
           - 'Kotlin'
@@ -113,6 +129,7 @@ works:
       date: '2026.09'
 
     - title: 'teThieL'
+      lead: '学園祭で展示した、積んでつなげるパズルゲーム'
       description: '2026年度の学園祭にて展示した、学部のキャラクター「イティエル」をモチーフにしたパズルゲームです。'
       tags:
           - 'Web'
@@ -123,6 +140,8 @@ works:
       date: '2026.10'
 
     - title: 'iThiel Chatbot'
+      lead: '学園祭で展示した、学部のキャラクターと話せるチャットボット'
+      notes: ['会話450回', 'TypeScript']
       description: '2026年度の学園祭にて展示した、学部のキャラクター「イティエル」をモチーフにしたチャットボットです。450回の会話で、計900件のメッセージが交わされました。'
       tags:
           - 'Web'
