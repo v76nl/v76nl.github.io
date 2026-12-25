@@ -53,17 +53,6 @@
     padding: 72px 0 56px;
     position: relative;
 }
-
-.page-eyebrow {
-    font-size: var(--fs-xs);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--primary);
-    font-weight: 500;
-    margin-bottom: 14px;
-    opacity: 0;
-    animation: fade-up 0.7s 0.1s forwards;
-}
 .page-title {
     font-family: 'Noto Serif JP', serif;
     font-size: var(--fs-page-title);
@@ -89,27 +78,6 @@
     line-height: 1.8;
     opacity: 0;
     animation: fade-up 0.7s 0.4s forwards;
-}
-.page-meta {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 28px;
-    opacity: 0;
-    animation: fade-up 0.7s 0.55s forwards;
-}
-.page-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--fs-sm);
-    color: var(--text-faint);
-}
-.page-meta-item svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-    flex-shrink: 0;
 }
 
 .ext-status-badge {
@@ -146,18 +114,7 @@
     border: 1px solid hsla(var(--hue-yellow), 80%, 50%, 0.35);
 }
 
-/* ローディング / エラー */
-#loading-message {
-    text-align: center;
-    color: var(--text-faint);
-    padding: 60px 0;
-    font-size: var(--fs-sm);
-}
-
 @media (max-width: 640px) {
-    .ext-grid {
-        grid-template-columns: 1fr;
-    }
     .page-hero {
         padding: 48px 0 40px;
     }

@@ -90,8 +90,6 @@ const skillRings = SKILL_LEVELS.map((level, ri) => {
 }).filter((ring) => ring.items.length > 0);
 const skillDomains = allSkillItems.filter((s) => !s.level);
 
-const SHOW_THUMBNAILS = true;
-
 // 制作物の詳細モーダル用データ (detail を持つ作品のみ。キーは works の添字)
 const worksDetail = {};
 works.forEach((w, i) => {
@@ -433,7 +431,7 @@ const textBlocks = Array.isArray(profile.about)
                                     style={`transition-delay:${delay}ms`}
                                     aria-label={work.title}
                                 >
-                                    {SHOW_THUMBNAILS && work.thumbnail ? (
+                                    {work.thumbnail ? (
                                         <div class="work-thumbnail">
                                             <img
                                                 src={`/${work.thumbnail}`}
@@ -441,14 +439,14 @@ const textBlocks = Array.isArray(profile.about)
                                                 loading="lazy"
                                             />
                                         </div>
-                                    ) : SHOW_THUMBNAILS ? (
+                                    ) : (
                                         <div
                                             class="work-thumbnail-placeholder"
                                             aria-hidden="true"
                                         >
                                             ◈
                                         </div>
-                                    ) : null}
+                                    )}
 
                                     {worksDetail[i] && (
                                         <span

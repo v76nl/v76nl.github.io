@@ -48,12 +48,6 @@
     margin: 0 0 4px;
 }
 
-.qr-page-subtitle {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin: 0;
-}
-
 /* Tabs */
 .qr-tabs {
     display: flex;
@@ -192,46 +186,6 @@
     display: flex;
     align-items: center;
     gap: 4px;
-}
-
-/* Actions */
-.qr-actions {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 16px;
-}
-
-.qr-action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 40px;
-    padding: 0 18px 2px;
-    font-size: var(--fs-sm);
-    font-family: 'Zen Kaku Gothic New', sans-serif;
-    font-weight: 500;
-    line-height: 1;
-    border-radius: var(--radius-pill);
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    color: var(--text);
-    cursor: pointer;
-    transition: var(--transition);
-    text-decoration: none;
-}
-
-.qr-action-btn:hover {
-    border-color: var(--primary);
-    background: var(--glass-card-bg);
-}
-
-.qr-action-btn svg {
-    width: 14px;
-    height: 14px;
-}
-.qr-action-btn svg:not([fill='none']) {
-    fill: currentColor;
 }
 
 /* Modal */
