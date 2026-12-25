@@ -39,7 +39,8 @@ const qrItems = await Promise.all(
     rawItems.map(async (item) => {
         const svgString = await QRCode.toString(item.url, {
             type: 'svg',
-            margin: 1,
+            // 規格で必要な余白 (4マス)。足りないと読み取りに失敗しやすい
+            margin: 4,
             width: 300,
             color: {
                 dark: '#000000',
