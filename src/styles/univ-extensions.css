@@ -59,6 +59,11 @@
     color: var(--text-faint);
     border: 1px solid var(--glass-border);
 }
+.ext-status-badge.merged {
+    background: hsla(var(--hue-bg), 15%, 50%, 0.1);
+    color: var(--text-muted);
+    border: 1px solid var(--glass-border);
+}
 .ext-status-badge.wip {
     background: hsla(var(--hue-yellow), 80%, 55%, 0.14);
     color: hsl(var(--hue-yellow), 75%, 36%);
