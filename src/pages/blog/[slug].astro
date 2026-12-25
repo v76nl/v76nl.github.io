@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import { getPortfolioData } from '../../utils/data.js';
 import { getPublishedPosts } from '../../utils/blog.js';
 import Footer from '../../components/Footer.astro';
-import PageHeader from '../../components/PageHeader.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 import TagList from '../../components/TagList.astro';
 import PhraseText from '../../components/PhraseText.astro';
 import PostMeta from '../../components/PostMeta.astro';
@@ -42,9 +42,7 @@ for (const h of headings) {
     ogType="article"
     publishedTime={post.data.date}
 >
-    <PageHeader title="Blog" backHref="/blog/" backLabel="記事一覧に戻る"
-        >記事一覧</PageHeader
-    >
+    <SiteHeader />
 
     <main id="main-content">
         <article class="container article">
@@ -53,11 +51,7 @@ for (const h of headings) {
                 <h1 class="article-title">
                     <PhraseText text={post.data.title} />
                 </h1>
-                {
-                    post.data.tags.length > 0 && (
-                        <TagList tags={post.data.tags} class="post-tags" />
-                    )
-                }
+                {post.data.tags.length > 0 && <TagList tags={post.data.tags} />}
             </header>
             {
                 toc.length > 1 && (
@@ -165,7 +159,7 @@ for (const h of headings) {
                 ticking = false;
                 let current = -1;
                 targets.forEach((el, i) => {
-                    if (el && el.getBoundingClientRect().top < 120) current = i;
+                    if (el && el.getBoundingClientRect().top < 64) current = i;
                 });
                 links.forEach((a, i) => {
                     if (i === current)
