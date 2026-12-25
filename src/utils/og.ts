@@ -84,9 +84,10 @@ function loadFonts(): Font[] {
 }
 
 let titleFont: any;
+// 幅の計測に使う。fontkit は woff だと参照のたびに圧縮を展開し直して遅いため、一度で展開される woff2 を渡す
 const getTitleFont = () =>
     (titleFont ??= fontkit.create(
-        loadFonts().find((f) => f.name === 'Noto Serif JP')!.data
+        readFont('noto-serif-jp', 'noto-serif-jp-japanese-900-normal.woff2')
     ));
 
 let avatarCache: string | undefined;
@@ -102,7 +103,11 @@ async function renderPng(tree: unknown): Promise<Buffer> {
         height: OG_HEIGHT,
         fonts: loadFonts(),
     });
-    return new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } })
+    return new Resvg(svg, {
+        fitTo: { mode: 'width', value: OG_WIDTH },
+        // 文字は Satori がパスに変換済みなので、システムフォントの読み込みを省く
+        font: { loadSystemFonts: false },
+    })
         .render()
         .asPng();
 }
