@@ -68,7 +68,8 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     opacity: 1;
-    animation: fade-in 1s 1.5s forwards;
+    /* 終了後に JS から opacity を変えられるよう、forwards は使わない */
+    animation: fade-in 1s 1.5s backwards;
     transition: opacity 0.3s ease;
     pointer-events: auto;
 }
