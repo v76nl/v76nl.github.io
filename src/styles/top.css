@@ -81,7 +81,7 @@
     min-width: 0;
 }
 
-.top button {
+:where(.top) button {
     padding: 0;
     border: 0;
     background: none;
