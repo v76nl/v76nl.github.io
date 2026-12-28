@@ -85,7 +85,7 @@ draft: false # true で非公開。開発サーバーでだけ見られる (省�
 - **トップページの構成**: `src/data/home.yaml` に、縦書きの自己紹介、「学ぶ・つくる・集まる」、制作物の区画を書く。制作物は `works.yaml` の `title` で指定し、見つからないとビルドが失敗する
 - **自己紹介の一文**: 1項目が縦書きの1行になる。改行の位置がブラウザで変わらないよう、行はここで固定する。`work` を付けた言葉に触れると、その作品の画像に替わる
 - **制作物**: `src/data/works.yaml` を編集する。`lead` は一覧に出す短い説明、`notes` は受賞や技術名などの補足。押すと開く説明には `detail.text` を使い、なければ `description` を使う
-- **所属**: `src/data/organizations.yaml` を編集する。`projects` があれば押すと活動の一覧が開き、なければ公式サイトへのリンクになる
+- **所属**: `src/data/organizations.yaml` を編集する。`projects` があれば押すと活動の一覧が開き、なければ公式サイトへのリンクになる。リンクが複数あるときは、`url` の代わりに `links` に `label` と `url` を並べる
 - **ブログ・活動記録**: 公開済み (`draft` でない) のブログ記事と、`src/data/activities.yaml` のうち `url` のある項目が、日付の新しい順に並ぶ
 - **拡張機能**: `src/data/univ-extensions.yaml` を編集する
 - **画像アセット**: 制作物のサムネイル等の画像は `public/assets/` に配置し、YAML には `assets/ファイル名.webp` のように記述。PNG は `node scripts/optimize-images.mjs` で WebP(最大幅1200px)に変換できる(元の PNG は削除される)

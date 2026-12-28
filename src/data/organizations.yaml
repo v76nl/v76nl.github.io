@@ -58,6 +58,11 @@ organizations:
 
     - name: 'iTLコンテンツプロダクション・iSC (iThieL Support Committee)'
       role: 'メンバー'
+      links:
+          - label: 'iTLコンテンツプロダクション'
+            url: 'https://itlconpro.pages.dev/'
+          - label: 'イティエルの日常@iTL'
+            url: 'https://sites.google.com/view/ithiel-diary/top'
       projects:
           - name: 'iThieL Chatbot'
             role: '開発'

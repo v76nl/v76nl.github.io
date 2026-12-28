@@ -4,6 +4,8 @@ import PhraseText from '../PhraseText.astro';
 import TopDialog from './TopDialog.astro';
 
 const { org } = Astro.props;
+const links =
+    org.links ?? (org.url ? [{ label: '公式サイト', url: org.url }] : []);
 ---
 
 <TopDialog id={org.dialogId}>
@@ -25,15 +27,17 @@ const { org } = Astro.props;
         }
     </dl>
     {
-        org.url && (
+        links.length > 0 && (
             <div class="top-dialog-links">
-                <IconLink
-                    href={org.url}
-                    icon="external"
-                    class="top-dialog-link"
-                >
-                    公式サイト
-                </IconLink>
+                {links.map(({ label, url }) => (
+                    <IconLink
+                        href={url}
+                        icon="external"
+                        class="top-dialog-link"
+                    >
+                        {label}
+                    </IconLink>
+                ))}
             </div>
         )
     }
