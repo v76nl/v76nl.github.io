@@ -6,14 +6,10 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const DIR = 'public/assets';
-// CSS の背景タイルやアイコンは対象外
-const SKIP = new Set(['noise.png']);
 const MAX_WIDTH = 1200;
 const QUALITY = 80;
 
-const files = fs
-    .readdirSync(DIR)
-    .filter((f) => f.endsWith('.png') && !SKIP.has(f));
+const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.png'));
 
 let before = 0;
 let after = 0;

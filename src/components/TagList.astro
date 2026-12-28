@@ -1,21 +1,11 @@
 ---
-import { getTagColor } from '../scripts/common.js';
-
 interface Props {
     tags: string[];
-    class: string;
-    'aria-label'?: string;
 }
 
-const { tags, ...attrs } = Astro.props;
+const { tags } = Astro.props;
 ---
 
-<div {...attrs}>
-    {
-        tags.map((tag) => (
-            <span class="tag" data-color={getTagColor(tag)}>
-                {tag}
-            </span>
-        ))
-    }
-</div>
+<ul class="tags" aria-label="タグ">
+    {tags.map((tag) => <li>{tag}</li>)}
+</ul>

@@ -18,7 +18,9 @@ export function phrases(str: string): Phrase[] {
             prev &&
             !prev.space &&
             (/^[\u3041-\u3096ー]{1,3}$/.test(segment) ||
-                /^[、。！？」』）・：,.!?)]+$/.test(segment));
+                /^[、。！？」』）・：,.!?)]+$/.test(segment) ||
+                // 始めの括弧の直後では切らない
+                /[「『（(]$/.test(prev.text));
         if (attach) prev.text += segment;
         else out.push({ text: segment, space: false });
     }

@@ -3,7 +3,6 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import { getPublishedPosts, formatDate } from '../../../utils/blog.js';
 import { getPortfolioData } from '../../../utils/data.js';
-import { getTagColor } from '../../../scripts/common.js';
 import { blogOgTree, pngResponse } from '../../../utils/og';
 
 export const getStaticPaths = (async () => {
@@ -21,11 +20,7 @@ export const GET: APIRoute = async ({ props, site }) => {
         blogOgTree({
             title: post.data.title,
             date: formatDate(post.data.date),
-            // 記事ページのタグと同じ色にする (オススメなど数値でない色は黄色)
-            tags: post.data.tags.map((label) => {
-                const color = getTagColor(label);
-                return { label, color: typeof color === 'number' ? color : 2 };
-            }),
+            tags: post.data.tags,
             author: profile.name ?? '',
             site: site?.host ?? '',
         })

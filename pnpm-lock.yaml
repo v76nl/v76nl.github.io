@@ -14,12 +14,12 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.4
         version: 3.7.4
-      '@fontsource/noto-serif-jp':
-        specifier: ^5.3.0
-        version: 5.3.0
       '@fontsource/zen-kaku-gothic-new':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/zen-old-mincho':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -39,12 +39,6 @@ importers:
         specifier: ^0.29.1
         version: 0.29.1
     devDependencies:
-      '@iconify-json/logos':
-        specifier: ^1.2.19
-        version: 1.2.19
-      '@iconify-json/skill-icons':
-        specifier: ^1.2.4
-        version: 1.2.4
       fontkit:
         specifier: ^2.0.4
         version: 2.0.4
@@ -57,9 +51,6 @@ importers:
       sharp:
         specifier: ^0.35.5
         version: 0.35.5(@types/node@26.6.4)
-      simple-icons:
-        specifier: ^16.36.0
-        version: 16.36.0
       subset-font:
         specifier: ^2.9.0
         version: 2.9.0
@@ -401,20 +392,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/noto-serif-jp@5.3.0':
-    resolution: {integrity: sha512-7dRFleN7F+uuJdcMW/fJmnl6KLZSn9dHCjAVTaWjTcT4hg5V4ECbi2qgIamI6rS/+yTt16KDLU+9aJi74r6ZxQ==}
-
   '@fontsource/zen-kaku-gothic-new@5.3.0':
     resolution: {integrity: sha512-2t88gAaUkqIAFARfO8GkT1x57QBRx8A0pWeB0CIrIahnzdanWjcV4thPCSv9BJmpeRndq6qbFx1KYglHykiPhw==}
 
-  '@iconify-json/logos@1.2.19':
-    resolution: {integrity: sha512-ICjDNu2RW4xMk+0YAHyrTj/pW2BHgywcYyvf9DS16upalmSUbg+WqkEYJRim8iVOuVylyo9FFjzWLzACFhj8oA==}
-
-  '@iconify-json/skill-icons@1.2.4':
-    resolution: {integrity: sha512-S6iRKHGlGCb/zfx3Isv1TBe5PunbDE5FEwJcaXji60+yRZMrcFFtYEI1xivKqaGKXyVZ508yjGDItsehQdJmSg==}
-
-  '@iconify/types@2.0.0':
-    resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
+  '@fontsource/zen-old-mincho@5.3.2':
+    resolution: {integrity: sha512-Fpzhjts1Qvcr18L/owGht3HtUTQ86AYwauI7rDJ51aC3OcmxVG9lnazHtKUPD2KL4tshJOph517bLMi0wQBKgg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1494,10 +1476,6 @@ packages:
     resolution: {integrity: sha512-OcRW72ngQvc+MSVWBRIovC/BTW589iUE/Vxav7VeM4RcY9MUjqB+IR6ILG1k9nuW6LiG/nct9uma4/MBtnZbmQ==}
     engines: {node: '>=20'}
 
-  simple-icons@16.36.0:
-    resolution: {integrity: sha512-+VNPPkqSOLidFeSgBKUWX4n50WPpDC09hav+BgS26anIF1oQOlGBb8LvwGR+6fYRjo+B6CiKzNBceMPkSVXANQ==}
-    engines: {node: '>=0.12.18'}
-
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
@@ -2048,19 +2026,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/noto-serif-jp@5.3.0': {}
-
   '@fontsource/zen-kaku-gothic-new@5.3.0': {}
 
-  '@iconify-json/logos@1.2.19':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/skill-icons@1.2.4':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify/types@2.0.0': {}
+  '@fontsource/zen-old-mincho@5.3.2': {}
 
   '@img/colour@1.1.0': {}
 
@@ -3138,8 +3106,6 @@ snapshots:
       '@shikijs/types': 4.5.0
       '@shikijs/vscode-textmate': 10.0.2
       '@types/hast': 3.0.5
-
-  simple-icons@16.36.0: {}
 
   sisteransi@1.0.5: {}
 

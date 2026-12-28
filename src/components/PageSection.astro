@@ -1,0 +1,17 @@
+---
+// 見出しを左、中身を右に置く区画。狭い画面では縦に積む
+import PhraseText from './PhraseText.astro';
+
+interface Props {
+    title: string;
+    /** ページ全体の見出しにするときは h1 */
+    as?: 'h1' | 'h2';
+}
+
+const { title, as: Heading = 'h2' } = Astro.props;
+---
+
+<section class="page-section">
+    <Heading class="page-section-title"><PhraseText text={title} /></Heading>
+    <div class="page-section-body"><slot /></div>
+</section>

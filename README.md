@@ -14,7 +14,7 @@
 
     https://v76nl.github.io/univ-extensions/
 
-- QRコード
+- QRコード (対面で見せる用。サイト内からのリンクはなく、URL で直接開く)
 
     https://v76nl.github.io/qr/
 
@@ -26,7 +26,7 @@
 
 - フレームワーク: Astro 7
 - スタイリング: CSS
-- フォント: Fontsource のフォントを、サイトで使う文字だけに絞ったサブセット(woff2)にしてセルフホスト (Zen 角ゴシック, Noto Serif JP)。`src/` 内の文字を走査して `scripts/subset-fonts.mjs` が生成し、`pnpm dev` / `pnpm build` の前と GitHub Actions のデプロイ時に自動で実行される。生成物は `src/generated/` に出力され git 管理しない。文字を追加しても手作業は不要。元のフォントに無い文字は代替フォントで表示され、生成時に注意が出る。手動で実行する場合は `pnpm fonts`
+- フォント: Fontsource のフォントを、サイトで使う文字だけに絞ったサブセット(woff2)にしてセルフホスト (Zen 角ゴシック, Zen Old Mincho)。`src/` 内の文字を走査して `scripts/subset-fonts.mjs` が生成し、`pnpm dev` / `pnpm build` の前と GitHub Actions のデプロイ時に自動で実行される。生成物は `src/generated/` に出力され git 管理しない。文字を追加しても手作業は不要。元のフォントに無い文字は代替フォントで表示され、生成時に注意が出る。手動で実行する場合は `pnpm fonts`
 - フォーマッター: Prettier (`prettier-plugin-astro`)
 - SEO: `@astrojs/sitemap`
 - OGP画像生成: Satori (`satori`, `@resvg/resvg-js`)。描画処理は `src/utils/og.ts` にまとめている。トップ用は `/og-image.png`、ブログ記事用は記事ごとに `/blog/<slug>/og.png` をビルド時に生成する
@@ -46,7 +46,7 @@
 
 `src/content/blog/` に Markdown ファイルを追加する。ファイル名がそのまま URL になる (`hoge-fuga.md` → `/blog/hoge-fuga/`)。
 
-OGP画像はタイトル・日付・タグから自動で生成される (`/blog/hoge-fuga/og.png`、下書きの記事は生成しない)。見出しは語句の切れ目で折り返し、長いタイトルは3行に収まるまで文字を小さくする。画像内のアイコンは `src/assets/avatar.jpg` (GitHub のアイコンを保存したもの) なので、アイコンを変えたらこのファイルも差し替える。
+OGP画像はタイトル・日付・タグから自動で生成される (`/blog/hoge-fuga/og.png`、下書きの記事は生成しない)。見出しは語句の切れ目で折り返し、長いタイトルは3行に収まるまで文字を小さくする。トップ用の画像には `src/data/home.yaml` の自己紹介の一文が入る。
 
 ```md
 ---
@@ -54,7 +54,7 @@ title: 'タイトル'
 description: '概要 (省略可)'
 date: 2026-11-05
 tags: ['タグ'] # 省略可
-draft: false # true で非公開 (省略可)
+draft: false # true で非公開。開発サーバーでだけ見られる (省略可)
 ---
 ```
 
@@ -66,37 +66,30 @@ draft: false # true で非公開 (省略可)
 
 見出し (`##`) が2つ以上ある記事には目次が自動で付く (`###` はその下に字下げして並ぶ)。画面幅が 1240px 以上なら本文の右に固定して表示し、いま読んでいる見出しを色で示す。それより狭い画面では本文の前に折りたたんで置く。
 
-### 文字サイズ
+### 配色と文字サイズ
 
-文字サイズは `src/styles/global.css` の `:root` にある変数 (`--fs-xs` 〜 `--fs-2xl`, `--fs-page-title`) を使う。値を直接書かない。12px 未満は使わない。
+色は白、黒、朱色を基本にし、`src/styles/global.css` の `:root` にある変数 (`--ink`, `--sub`, `--line`, `--accent`) を使う。朱色 (`--accent`) は、選択中やホバーなど注意を引く所だけに使う。共有画像の色は `src/utils/og.ts` に同じ値を書いている。
 
-| 変数        | サイズ | 用途                           |
-| ----------- | ------ | ------------------------------ |
-| `--fs-xs`   | 12px   | タグ・バッジ・日付などメタ情報 |
-| `--fs-sm`   | 14px   | 補助テキスト・ボタン           |
-| `--fs-base` | 16px   | 本文                           |
-| `--fs-lg`   | 18px   | カードの見出し                 |
-| `--fs-xl`   | 20px   | モーダルの見出し               |
-| `--fs-2xl`  | 24px   | 小さめのページ見出し           |
+共通の文字サイズも同じ所の変数 (`--fs-xs` 〜 `--fs-2xl`) にある。12px 未満は使わない。
+
+| 変数       | サイズ | 用途                         |
+| ---------- | ------ | ---------------------------- |
+| `--fs-xs`  | 12px   | 目次の小見出し・キャプション |
+| `--fs-sm`  | 14px   | タグ・日付・ボタン           |
+| `--fs-lg`  | 18px   | 記事の小見出し               |
+| `--fs-xl`  | 20px   | QRコードの拡大表示の見出し   |
+| `--fs-2xl` | 24px   | 記事とQRページの見出し       |
 
 ### データの更新・アセットの追加について
 
-- **データ**: `src/data/works.yaml` または `src/data/univ-extensions.yaml` を編集
-- **自己紹介**: `src/data/profile.yaml` の `about` は語句ごとの配列で書く。日本語と英数字の間には自動で余白を入れる(句読点やかっこの直後は入れない)。表示は本のような両端揃えで、右端をそろえるため文字単位で折り返す
-- **活動記録**: `src/data/activities.yaml` の項目に、公開済み(`draft` でない)のブログ記事が自動で加わり、日付の新しい順に並ぶ。記事の日付は `YYYY.MM` で表示する。外部サイトへのリンクは、クリックすると行き先の URL を示す確認ダイアログを出してから新しいタブで開く (Ctrl/Cmd クリックなどはブラウザの動作のまま)
+- **トップページの構成**: `src/data/home.yaml` に、縦書きの自己紹介、「学ぶ・つくる・集まる」、制作物の区画を書く。制作物は `works.yaml` の `title` で指定し、見つからないとビルドが失敗する
+- **自己紹介の一文**: 1項目が縦書きの1行になる。改行の位置がブラウザで変わらないよう、行はここで固定する。`work` を付けた言葉に触れると、その作品の画像に替わる
+- **制作物**: `src/data/works.yaml` を編集する。`lead` は一覧に出す短い説明、`notes` は受賞や技術名などの補足。押すと開く説明には `detail.text` を使い、なければ `description` を使う
+- **所属**: `src/data/organizations.yaml` を編集する。`projects` があれば押すと活動の一覧が開き、なければ公式サイトへのリンクになる
+- **ブログ・活動記録**: 公開済み (`draft` でない) のブログ記事と、`src/data/activities.yaml` のうち `url` のある項目が、日付の新しい順に並ぶ
+- **拡張機能**: `src/data/univ-extensions.yaml` を編集する
 - **画像アセット**: 制作物のサムネイル等の画像は `public/assets/` に配置し、YAML には `assets/ファイル名.webp` のように記述。PNG は `node scripts/optimize-images.mjs` で WebP(最大幅1200px)に変換できる(元の PNG は削除される)
-- **オススメ**: `works.yaml` の `tags` に `オススメ` を付けた作品は、一覧の先頭に並ぶ。タグは金色で表示され、フィルターバーでも「すべて」の次に強調される
-- **技能の軌道図**: 習熟度(`level`)ごとに輪を分け、内側ほどチップを大きくする。輪はCSSでゆっくり公転し、ホバー・フォーカス中はJSで速度をなめらかに落として止める。項目にカーソルを合わせると中央に名前を表示する(切り替え時は短くフェード)。幅800px以下では索引風のリストに切り替わる
-- **技能のアイコン**: `src/data/skills.yaml` の `icon` に [Simple Icons](https://simpleicons.org/) の slug を書くと、軌道図にそのロゴを表示する(`simple-icons` パッケージ。SVG は CC0、ロゴの商標は各社に帰属)。多色のロゴは `logo: 'logos:visual-studio-code'` のように Iconify のセット(`logos` は CC0、`skill-icons` は MIT)から指定でき、画像ファイルは `image`(`public/` 以下のパス)で指定できる。どれもない項目は `monogram`(省略時は名前の先頭2文字)を円の中に表示する。WSL のアイコンは Microsoft の WSL リポジトリ(MIT)の画像
-- **制作物の詳細モーダル**: `works.yaml` の作品に `detail` を書くと、カードをタップしたときに詳細がモーダルで開く(GitHub などのリンクボタンはモーダルを開かず、そのリンクだけが動く)。`detail` がない作品は従来どおり
-
-    ```yaml
-    detail:
-        text: '4文程度の説明'
-        images: # 省略するとサムネイルを表示
-            - 'assets/画像1.webp'
-            - 'assets/画像2.webp'
-    ```
+- **表示していないデータ**: `src/data/skills.yaml` (技能) と `profile.yaml` の `tagline`・`about` は、今のデザインでは使っていない
 
 ## ディレクトリ構成
 
@@ -108,18 +101,20 @@ draft: false # true で非公開 (省略可)
 ├── public/                      - 静的配信ファイル
 │   └── assets/                  - サムネイル等の画像アセット
 └── src/
-    ├── assets/                  - ビルド時に最適化する画像 (アイコン, 記事の画像)
+    ├── assets/                  - ビルド時に最適化する画像 (記事の画像)
     ├── components/
-    │   ├── home/                - トップページの各セクション (所属, 技能, 制作物, 活動記録)
+    │   ├── top/                 - トップページの部品 (自己紹介, 制作物, 詳しい説明)
     │   ├── BackLink.astro       - 戻るリンク
     │   ├── Footer.astro         - フッター
     │   ├── IconLink.astro       - アイコン付きリンク
-    │   ├── PageHeader.astro     - 下層ページのヘッダー
+    │   ├── PageSection.astro    - 見出しを左、中身を右に置く区画
     │   ├── PhraseText.astro     - 見出しを語句の切れ目でだけ折り返すように出力
     │   ├── PostMeta.astro       - 記事の公開日・文字数・推定読了時間
+    │   ├── SiteHeader.astro     - 上部のメニュー
     │   └── TagList.astro        - タグの一覧
     ├── data/                    - YAML形式のデータソース
-    │   ├── works.yaml           - 制作物・人物データ
+    │   ├── home.yaml            - トップページの構成
+    │   ├── works.yaml           - 制作物
     │   └── univ-extensions.yaml - 開発した拡張機能データ
     ├── content/
     │   └── blog/                - ブログ記事 (Markdown)
@@ -137,12 +132,12 @@ draft: false # true で非公開 (省略可)
     │   └── univ-extensions/
     │       └── index.astro      - 拡張機能一覧ページ
     ├── scripts/
-    │   ├── common.js            - 共通の処理と定数 (テーマ, タグの色, アイコン等)
-    │   └── home/                - トップページのスクリプト (モーダル, フィルター, 軌道図等)
+    │   ├── common.js            - 共通の処理と定数 (アイコン, 出現アニメーション)
+    │   └── top/                 - トップページのスクリプト (画像の切り替え, 詳しい説明の開閉)
     ├── styles/
     │   ├── global.css           - 共通スタイル
     │   ├── blog.css             - ブログ専用スタイル
-    │   ├── index.css            - トップページ専用スタイル
+    │   ├── top.css              - トップページ専用スタイル
     │   ├── qr.css               - QRコードページ専用スタイル
     │   └── univ-extensions.css  - 拡張機能一覧ページ専用スタイル
     └── utils/
