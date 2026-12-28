@@ -89,7 +89,11 @@ const records = [
                                     </a>
                                 )}
                                 <span>{org.role}</span>
-                                <span class="top-org-period">{org.period}</span>
+                                {org.period && (
+                                    <span class="top-org-period">
+                                        {org.period}
+                                    </span>
+                                )}
                             </li>
                         ))
                     }

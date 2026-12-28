@@ -55,3 +55,11 @@ organizations:
             role: '音声合成'
           - name: 'p5.js ワークショップ'
             role: '全体 (企画・資料作成・発表など)'
+
+    - name: 'iTLコンテンツプロダクション・iSC (iThieL Support Committee)'
+      role: 'メンバー'
+      projects:
+          - name: 'iThieL Chatbot'
+            role: '開発'
+          - name: 'teThieL'
+            role: '開発'

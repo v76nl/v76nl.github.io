@@ -10,7 +10,7 @@ const { org } = Astro.props;
     <h2 id={`${org.dialogId}-title`}><PhraseText text={org.name} /></h2>
     <p class="top-work-notes">
         <span>{org.role}</span>
-        <span>{org.period}</span>
+        {org.period && <span>{org.period}</span>}
     </p>
     <dl class="top-projects">
         {
@@ -24,9 +24,17 @@ const { org } = Astro.props;
             ))
         }
     </dl>
-    <div class="top-dialog-links">
-        <IconLink href={org.url} icon="external" class="top-dialog-link">
-            公式サイト
-        </IconLink>
-    </div>
+    {
+        org.url && (
+            <div class="top-dialog-links">
+                <IconLink
+                    href={org.url}
+                    icon="external"
+                    class="top-dialog-link"
+                >
+                    公式サイト
+                </IconLink>
+            </div>
+        )
+    }
 </TopDialog>
