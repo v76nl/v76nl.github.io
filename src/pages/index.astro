@@ -118,7 +118,13 @@ const records = [
                     {
                         records.map(({ date, title, url, external }) => (
                             <li>
-                                <a href={url}>
+                                <a
+                                    href={url}
+                                    {...(external && {
+                                        target: '_blank',
+                                        rel: 'noopener noreferrer',
+                                    })}
+                                >
                                     <time datetime={date.replaceAll('.', '-')}>
                                         {date}
                                     </time>
