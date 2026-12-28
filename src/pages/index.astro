@@ -83,7 +83,12 @@ const records = [
                                         <PhraseText text={org.name} />
                                     </button>
                                 ) : (
-                                    <a class="top-org-name" href={org.url}>
+                                    <a
+                                        class="top-org-name"
+                                        href={org.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
                                         <PhraseText text={org.name} />
                                         <Fragment set:html={ICONS.external} />
                                     </a>
