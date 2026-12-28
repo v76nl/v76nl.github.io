@@ -139,7 +139,7 @@ works:
       thumbnail: 'assets/tethiel.webp'
       date: '2026.10'
 
-    - title: 'iThiel Chatbot'
+    - title: 'iThieL Chatbot'
       lead: '学園祭で展示した、学部のキャラクターと話せるチャットボット'
       notes: ['会話450回', 'TypeScript']
       description: '2026年度の学園祭にて展示した、学部のキャラクター「イティエル」をモチーフにしたチャットボットです。450回の会話で、計900件のメッセージが交わされました。'
