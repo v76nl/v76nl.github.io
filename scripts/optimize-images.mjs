@@ -1,11 +1,11 @@
-// public/assets/ の PNG を WebP に変換し(最大幅1200px)、元の PNG を削除する。
+// src/assets/ の PNG を WebP に変換し(最大幅1200px)、元の PNG を削除する。
 // 使い方: node scripts/optimize-images.mjs
 // works.yaml などの参照パスは、変換後に自分で .webp へ書き換える。
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const DIR = 'public/assets';
+const DIR = 'src/assets';
 const MAX_WIDTH = 1200;
 const QUALITY = 80;
 

@@ -1,0 +1,40 @@
+---
+// 制作物の画像。表示する幅に合ったサイズをブラウザが選べるように出力する。
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+    /** YAML に書いたパス (assets/ファイル名.webp) */
+    path: string;
+    alt: string;
+    /** 表示する枠の幅 (px)。画面が狭いときは画面幅いっぱいとみなす */
+    frameWidth: number;
+    /** 枠の縦横比 (幅 / 高さ)。枠を埋めるように切り抜くとき、はみ出す分も含めた幅を求めるのに使う */
+    ratio?: number;
+    loading?: 'eager' | 'lazy';
+    fetchpriority?: 'high' | 'low';
+    class?: string;
+}
+
+const { path, frameWidth, ratio, loading = 'lazy', ...attrs } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+    '/src/assets/*.webp',
+    { eager: true }
+);
+const image = images[`/src/${path}`]?.default;
+if (!image) throw new Error(`画像「src/${path}」がありません`);
+
+const scale = ratio ? Math.max(1, image.width / image.height / ratio) : 1;
+const px = (width: number) => `${Math.round(width * scale)}px`;
+const sizes = `(min-width: ${frameWidth + 40}px) ${px(frameWidth)}, calc((100vw - 40px) * ${scale.toFixed(2)})`;
+const widths = [480, 640, 800, 960, 1200].filter((w) => w < image.width);
+---
+
+<Image
+    src={image}
+    widths={[...widths, image.width]}
+    sizes={sizes}
+    loading={loading}
+    {...attrs}
+/>

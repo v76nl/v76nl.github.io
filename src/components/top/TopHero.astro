@@ -3,6 +3,7 @@
 // 改行位置は home.yaml の行で固定し、ブラウザごとの折り返しの差が出ないようにしている。
 // 縦書きのボタンは古い Safari で崩れるため、ラジオボタンとラベルで切り替える。
 import PhraseText from '../PhraseText.astro';
+import WorkImage from '../WorkImage.astro';
 
 const { statement } = Astro.props;
 const picks = statement.flat().filter((part) => part.work);
@@ -42,13 +43,23 @@ const picks = statement.flat().filter((part) => part.work);
                 >
                     <span class="top-shot-frame">
                         {rotate ? (
-                            <img
-                                class="top-shot-rotate"
-                                src={`/${rotate}`}
+                            <WorkImage
+                                path={rotate}
                                 alt={rotateAlt}
+                                frameWidth={600}
+                                loading="eager"
+                                fetchpriority="low"
+                                class="top-shot-rotate"
                             />
                         ) : (
-                            <img src={`/${work.thumbnail}`} alt="" />
+                            <WorkImage
+                                path={work.thumbnail}
+                                alt=""
+                                frameWidth={700}
+                                ratio={4 / 3}
+                                loading="eager"
+                                fetchpriority={i === 0 ? 'high' : 'low'}
+                            />
                         )}
                     </span>
                     <span class="top-shot-name">{work.name}</span>

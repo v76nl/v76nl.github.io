@@ -2,13 +2,14 @@
 // 作品を押すと開く詳しい説明。自己紹介の画像と作品一覧の両方から、同じ id で開く。
 import IconLink from '../IconLink.astro';
 import PhraseText from '../PhraseText.astro';
+import WorkImage from '../WorkImage.astro';
 import TopDialog from './TopDialog.astro';
 
 const { work } = Astro.props;
 ---
 
 <TopDialog id={work.dialogId}>
-    <img src={`/${work.thumbnail}`} alt="" loading="lazy" />
+    <WorkImage path={work.thumbnail} alt="" frameWidth={624} />
     <h2 id={`${work.dialogId}-title`}>{work.title}</h2>
     <p class="top-dialog-lead"><PhraseText text={work.lead} /></p>
     <p class="top-work-notes">

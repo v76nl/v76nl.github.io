@@ -26,7 +26,7 @@
 
 - フレームワーク: Astro 7
 - スタイリング: CSS
-- フォント: Fontsource のフォントを、サイトで使う文字だけに絞ったサブセット(woff2)にしてセルフホスト (Zen 角ゴシック, Zen Old Mincho)。`src/` 内の文字を走査して `scripts/subset-fonts.mjs` が生成し、`pnpm dev` / `pnpm build` の前と GitHub Actions のデプロイ時に自動で実行される。生成物は `src/generated/` に出力され git 管理しない。文字を追加しても手作業は不要。元のフォントに無い文字は代替フォントで表示され、生成時に注意が出る。手動で実行する場合は `pnpm fonts`
+- フォント: Fontsource のフォントを、サイトで使う文字だけに絞ったサブセット(woff2)にし、画面に出る文字を含むファイルだけが読み込まれるように分けてセルフホスト (Zen 角ゴシック, Zen Old Mincho)。`src/` 内の文字を走査して `scripts/subset-fonts.mjs` が生成し、`pnpm dev` / `pnpm build` の前と GitHub Actions のデプロイ時に自動で実行される。生成物は `src/generated/` に出力され git 管理しない。文字を追加しても手作業は不要。元のフォントに無い文字は代替フォントで表示され、生成時に注意が出る。手動で実行する場合は `pnpm fonts`
 - フォーマッター: Prettier (`prettier-plugin-astro`)
 - SEO: `@astrojs/sitemap`
 - OGP画像生成: Satori (`satori`, `@resvg/resvg-js`)。描画処理は `src/utils/og.ts` にまとめている。トップ用は `/og-image.png`、ブログ記事用は記事ごとに `/blog/<slug>/og.png` をビルド時に生成する
@@ -88,7 +88,7 @@ draft: false # true で非公開。開発サーバーでだけ見られる (省�
 - **所属**: `src/data/organizations.yaml` を編集する。`projects` があれば押すと活動の一覧が開き、なければ公式サイトへのリンクになる。リンクが複数あるときは、`url` の代わりに `links` に `label` と `url` を並べる
 - **ブログ・活動記録**: 公開済み (`draft` でない) のブログ記事と、`src/data/activities.yaml` のうち `url` のある項目が、日付の新しい順に並ぶ
 - **拡張機能**: `src/data/univ-extensions.yaml` を編集する
-- **画像アセット**: 制作物のサムネイル等の画像は `public/assets/` に配置し、YAML には `assets/ファイル名.webp` のように記述。PNG は `node scripts/optimize-images.mjs` で WebP(最大幅1200px)に変換できる(元の PNG は削除される)
+- **画像アセット**: 制作物のサムネイル等の画像は `src/assets/` に配置し、YAML には `assets/ファイル名.webp` のように記述。PNG は `node scripts/optimize-images.mjs` で WebP(最大幅1200px)に変換できる(元の PNG は削除される)
 - **表示していないデータ**: `src/data/skills.yaml` (技能) と `profile.yaml` の `tagline`・`about` は、今のデザインでは使っていない
 
 ## ディレクトリ構成
@@ -99,9 +99,9 @@ draft: false # true で非公開。開発サーバーでだけ見られる (省�
 ├── astro.config.mjs             - Astroの設定 (Sitemap等)
 ├── tsconfig.json                - TypeScriptの設定 (Astroの型定義)
 ├── public/                      - 静的配信ファイル
-│   └── assets/                  - サムネイル等の画像アセット
+│   └── assets/                  - アイコン等の画像アセット
 └── src/
-    ├── assets/                  - ビルド時に最適化する画像 (記事の画像)
+    ├── assets/                  - ビルド時に最適化する画像 (制作物と記事の画像)
     ├── components/
     │   ├── top/                 - トップページの部品 (自己紹介, 制作物, 詳しい説明)
     │   ├── BackLink.astro       - 戻るリンク
@@ -111,7 +111,8 @@ draft: false # true で非公開。開発サーバーでだけ見られる (省�
     │   ├── PhraseText.astro     - 見出しを語句の切れ目でだけ折り返すように出力
     │   ├── PostMeta.astro       - 記事の公開日・文字数・推定読了時間
     │   ├── SiteHeader.astro     - 上部のメニュー
-    │   └── TagList.astro        - タグの一覧
+    │   ├── TagList.astro        - タグの一覧
+    │   └── WorkImage.astro      - 制作物の画像 (画面幅ごとのサイズを出力)
     ├── data/                    - YAML形式のデータソース
     │   ├── home.yaml            - トップページの構成
     │   ├── works.yaml           - 制作物

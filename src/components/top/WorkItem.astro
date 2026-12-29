@@ -1,11 +1,12 @@
 ---
 import PhraseText from '../PhraseText.astro';
+import WorkImage from '../WorkImage.astro';
 
 const { work } = Astro.props;
 ---
 
 <article class="top-work">
-    <img src={`/${work.thumbnail}`} alt="" loading="lazy" />
+    <WorkImage path={work.thumbnail} alt="" frameWidth={420} ratio={3 / 2} />
     <h3>
         <button type="button" data-dialog={work.dialogId} aria-haspopup="dialog"
             >{work.name}</button
