@@ -49,6 +49,11 @@ export function getHomeData() {
 
     return {
         profile,
+        // 検索結果や共有で使う説明。自己紹介の文から作り、内容がずれないようにする
+        summary: `${profile.name}のポートフォリオサイト。${statement
+            .flat()
+            .map((part) => part.text)
+            .join('')}`,
         organizations: organizations.map((org, i) => ({
             ...org,
             // 活動のない所属は説明を開かず、公式サイトへのリンクにする
