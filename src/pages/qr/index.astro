@@ -14,6 +14,7 @@ const rawItems = [
     {
         id: 'x',
         label: '',
+        ariaLabel: 'X',
         name: `(@${handle(profile.x)})`,
         url: profile.x,
         icon: ICONS.x,
@@ -28,6 +29,7 @@ const rawItems = [
     {
         id: 'github',
         label: '',
+        ariaLabel: 'GitHub',
         name: `GitHub (@${handle(profile.github)})`,
         url: profile.github,
         icon: ICONS.github,
@@ -81,6 +83,7 @@ const qrItems = await Promise.all(
                             class={`qr-tab-btn ${index === 0 ? 'active' : ''}`}
                             data-target={item.id}
                             role="tab"
+                            aria-label={item.ariaLabel}
                             aria-selected={index === 0 ? 'true' : 'false'}
                         >
                             <Fragment set:html={item.icon} />
@@ -138,7 +141,7 @@ const qrItems = await Promise.all(
         <div class="qr-modal-content">
             <div id="modal-qr-container" class="qr-modal-svg-wrapper"></div>
             <div class="qr-modal-info">
-                <h3 id="modal-title" class="qr-modal-title"></h3>
+                <p id="modal-title" class="qr-modal-title"></p>
                 <p id="modal-url" class="qr-modal-url"></p>
             </div>
         </div>
